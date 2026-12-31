@@ -86,7 +86,7 @@ def main():
             s = s.replace('</head>', '  ' + block + '\n</head>', 1)
         open(f, 'w', encoding='utf-8').write(s)
         if not noindex and f != 'shop/product.html':
-            sitemap.append((url, published or date.today().isoformat(), is_article))
+            sitemap.append((url, meta(s, 'snafu:updated') or published or date.today().isoformat(), is_article))
 
     # one sitemap entry per live shop piece
     import products

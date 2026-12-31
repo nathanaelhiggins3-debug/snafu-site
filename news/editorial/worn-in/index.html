@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Worn In: Why Your Most Worn-Out Clothes Say the Most | SNAFU</title>
+  <meta name="description" content="A town that wore jeans for a year, what it costs to fake that look, and why the pieces you will not throw out say more about you than anything new." />
+  <meta name="snafu:published" content="2026-07-21" />
+  <meta name="snafu:updated" content="2026-12-31" />
+  <meta name="snafu:image" content="/assets/covers/worn-in-jeans.png" />
+  <meta name="snafu:share-image" content="/assets/og/worn-in-jeans.png" />
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -8,18 +16,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="SNAFU">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SNAFU. — Worn In</title>
-  <meta name="description" content="On individuality: why the pieces you wear until they stain, fray and fade say more about you than anything you buy to fit in. An editorial by Nathanael Higgins." />
-  <!-- Manifest: presence of snafu:published lists this piece in content-manifest.json (drives the NEW badge). -->
-  <meta name="snafu:published" content="2026-07-21" />
-  <meta name="snafu:image" content="/assets/covers/worn-in.png" />
-  <meta name="snafu:share-image" content="/assets/og/worn-in.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
 
   <script defer src="https://analytics.snafu.quest/script.js" data-website-id="664fa64b-2817-4e3f-9304-bb448b8d09cd"></script>
 
@@ -53,7 +53,7 @@
 
     /* CHANGE PER ARTICLE */
     --scene: url('../../../assets/editorial.png');
-    --cover: url('../../../assets/covers/worn-in.png');
+    --cover: url('../../../assets/covers/worn-in-jeans.png');
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -151,7 +151,7 @@
     z-index: 2;
     max-width: 420px;
     margin: 40px auto 56px;
-    aspect-ratio: 2 / 3;
+    aspect-ratio: 4 / 5;
     background: var(--cover) center / cover no-repeat, var(--floor);
     image-rendering: pixelated;
     border: var(--px) solid var(--ink);
@@ -245,6 +245,43 @@
   .foot a { color: var(--gold); text-decoration: none; }
   .foot a:hover { color: var(--cream); }
 
+
+  /* ---------- NEWS BREAKDOWN PARTS ---------- */
+  .hero h1 { line-height: 1.25; }
+  .standfirst { max-width: 560px; margin: 26px auto 0; font-family: var(--ui); font-size: 20px; line-height: 1.45; color: var(--cream); }
+  .cover { margin: 28px auto 32px; }
+  .cover img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+  .credit { position: relative; z-index: 2; margin: -20px auto 32px; text-align: center; font-family: var(--ui); font-size: 14px; color: var(--wheat); opacity: .85; }
+  .paper p:first-of-type::first-letter { font: inherit; float: none; margin: 0; color: inherit; }
+  .paper p.lead::first-letter { font-family: var(--display); font-size: 2.4em; line-height: .9; float: left; margin: 6px 10px 0 0; color: var(--rose); }
+  .paper h2 { margin: 2em 0 .7em; font-family: var(--display); font-size: 17px; font-weight: 400; line-height: 1.55; color: #1a140c; scroll-margin-top: 118px; }
+  .paper h2 span { display: block; margin-bottom: 6px; font-size: 11px; color: var(--rose); }
+  .paper a { color: #7c2f22; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: break-word; }
+  .paper a:hover { background: #1a140c; color: var(--paper); }
+  .paper :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .box { margin: 0 0 1.6em; padding: 18px 20px; background: #f7edd2; border: 2px solid #1a140c; }
+  .box h2 { margin: 0 0 10px; font-size: 12px; }
+  .box ul, .box ol { padding-left: 1.15em; }
+  .box li { margin: 0 0 .5em; line-height: 1.45; }
+  .box li:last-child { margin: 0; }
+  .box nav a, nav.box a { display: inline-block; padding: 3px 0; }
+  .paper blockquote { margin: 1.8em 0; padding: 4px 0 4px 20px; border-left: 6px solid var(--red); }
+  .paper blockquote p { margin: 0 0 10px; font-size: 1.55em; line-height: 1.22; font-weight: 500; }
+  .paper blockquote cite { display: block; font-size: .92em; font-style: normal; line-height: 1.4; color: #5c4630; }
+  .bag { margin: 1.6em 0; border: 2px solid #1a140c; background: #f7edd2; }
+  .bag dl { display: grid; }
+  .bag dl > div { padding: 16px 18px; border-bottom: 2px solid #1a140c; }
+  .bag dt { margin-bottom: 8px; line-height: 1.35; color: #5c4630; }
+  .bag dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-family: var(--display); font-size: 15px; line-height: 1.6; }
+  .bag dd b { margin-left: auto; font-size: 13px; font-weight: 400; }
+  .bag .rise { color: #a02a20; } .bag .fall { color: #2f5a3c; }
+  .bag figcaption { padding: 12px 18px; font-size: .88em; line-height: 1.45; color: #5c4630; }
+  .note { padding: 14px 16px; background: #f7edd2; border: 2px solid #1a140c; font-size: .95em; }
+  .sources { font-size: .93em; }
+  .sources h3 { margin: 1.3em 0 .5em; font-family: var(--ui); font-size: 18px; font-weight: 600; }
+  .sources ul { padding-left: 1.1em; }
+  .sources li { margin-bottom: .55em; line-height: 1.45; }
+
   /* ---------- VOTE / SAVE / SHARE ---------- */
   .act { position: relative; z-index: 2; max-width: 660px; margin: 24px auto 0; padding: 0 clamp(20px, 5vw, 32px); }
   .act-in { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 10px; background: rgba(12,20,18,.92); border: var(--px) solid var(--cream); }
@@ -259,6 +296,7 @@
   .next small { display: block; font-size: 15px; color: var(--gold); }
   .next b { display: block; margin: 3px 0; font-size: 24px; font-weight: 600; line-height: 1.15; }
   .next span span { display: block; font-size: 16px; line-height: 1.35; color: var(--wheat); }
+  .strip { line-height: 1.5; }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -269,14 +307,14 @@
   <link rel="canonical" href="https://www.snafu.quest/news/editorial/worn-in/">
   <meta property="og:site_name" content="SNAFU">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="SNAFU. — Worn In">
-  <meta property="og:description" content="On individuality: why the pieces you wear until they stain, fray and fade say more about you than anything you buy to fit in. An editorial by Nathanael Higgins.">
+  <meta property="og:title" content="Worn In: Why Your Most Worn-Out Clothes Say the Most">
+  <meta property="og:description" content="A town that wore jeans for a year, what it costs to fake that look, and why the pieces you will not throw out say more about you than anything new.">
   <meta property="og:url" content="https://www.snafu.quest/news/editorial/worn-in/">
-  <meta property="og:image" content="https://www.snafu.quest/assets/og/worn-in.png">
+  <meta property="og:image" content="https://www.snafu.quest/assets/og/worn-in-jeans.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="article:published_time" content="2026-07-21">
   <meta name="author" content="Nathanael Higgins">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Worn In", "description": "On individuality: why the pieces you wear until they stain, fray and fade say more about you than anything you buy to fit in. An editorial by Nathanael Higgins.", "image": ["https://www.snafu.quest/assets/og/worn-in.png"], "datePublished": "2026-07-21", "dateModified": "2026-07-21", "author": {"@type": "Person", "name": "Nathanael Higgins", "url": "https://www.snafu.quest/about/"}, "publisher": {"@type": "Organization", "name": "SNAFU", "logo": {"@type": "ImageObject", "url": "https://www.snafu.quest/assets/icon-512.png"}}, "mainEntityOfPage": "https://www.snafu.quest/news/editorial/worn-in/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Worn In: Why Your Most Worn-Out Clothes Say the Most", "description": "A town that wore jeans for a year, what it costs to fake that look, and why the pieces you will not throw out say more about you than anything new.", "image": ["https://www.snafu.quest/assets/og/worn-in-jeans.png"], "datePublished": "2026-07-21", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Nathanael Higgins", "url": "https://www.snafu.quest/about/"}, "publisher": {"@type": "Organization", "name": "SNAFU", "logo": {"@type": "ImageObject", "url": "https://www.snafu.quest/assets/icon-512.png"}}, "mainEntityOfPage": "https://www.snafu.quest/news/editorial/worn-in/"}</script>
   <!-- seo:end -->
 </head>
 <body>
@@ -289,33 +327,129 @@
   </nav>
 
   <header class="hero">
-    <div class="eyebrow">Editorial <span class="dot">·</span> 21 Jul 2026</div>
+    <div class="eyebrow">Editorial <span class="dot">·</span> 31 Dec 2026 <span class="dot">·</span> 10&nbsp;min</div>
     <h1>Worn In</h1>
+    <p class="standfirst">True individuality is achieved through your classics. The stains, the holes and the pieces you will not throw out say more about you than anything new.</p>
     <div class="byline">by <em>Nathanael Higgins</em></div>
   </header>
 
-  <figure class="cover" role="img" aria-label="Worn In cover art"></figure>
+  <figure class="cover" style="background: var(--floor)"><img src="/assets/covers/worn-in-jeans.png" width="1080" height="1350" alt="Pixel art of worn blue jeans pegged to a clothesline at sunset, with wildflowers growing out of one torn knee, a gingham patch in the other and a hand-stitched patch on the thigh"></figure>
+  <p class="credit">Illustration: SNAFU</p>
 
   <main class="body">
     <article class="paper">
 
-      <p>I always like to preface these editorials with the same statement: I am no one special, and my opinion is purely my opinion. That said — I wrote this short piece about individuality, and how I think it is actually achieved, both in what you wear and in how you live. The first point is about being authentic with yourself first.</p>
+      <section class="box" aria-labelledby="short">
+        <h2 id="short">The short version</h2>
+        <ul>
+          <li>Your style is in the pieces you keep wearing after they stain and rip, not in the new ones.</li>
+          <li>About 270 people in one Japanese town wore new jeans for a year. No two pairs came out the same.</li>
+          <li>Faking that look with sand gave workers in Turkey a deadly lung disease.</li>
+          <li>The facts here are linked to where they came from. The opinions are mine.</li>
+        </ul>
+      </section>
 
-      <p>It is easy to tell yourself <em>this is what I want</em>. But what about your actual, unapologetic self — the one who might love polka dots and stripes, not all black and bulky boots? It is easy to say you like something because it is all around you. And after reading this, you will be better equipped to start living as the version of yourself that is brimming with real individuality.</p>
+      <nav class="box" aria-labelledby="toc">
+        <h2 id="toc">In this piece</h2>
+        <ol>
+          <li><a href="#would-rather">What you would rather wear</a></li>
+          <li><a href="#look-down">Look down</a></li>
+          <li><a href="#one-year">One year in the same jeans</a></li>
+          <li><a href="#faking-it">What it costs to fake it</a></li>
+          <li><a href="#ones-we-keep">The ones we keep</a></li>
+          <li><a href="#no-choice">When it was not a choice</a></li>
+          <li><a href="#check-me">Check me on this</a></li>
+          <li><a href="#where-to-start">Where to start</a></li>
+        </ol>
+      </nav>
 
-      <div class="break">§</div>
+      <p class="lead">I always like to preface these editorials with the same statement: I am no one special, and my opinion is purely my opinion. The first version of this was a short piece about individuality and how I think it is actually achieved, both in what you wear and in how you live. This is the longer one, with other people’s stories and the research to go with it. The first point is still about being authentic with yourself first.</p>
 
-      <p>Look down at what you are wearing right now. What in your outfit do you reach for a couple of times a week, or just often in general? What does it take for you to keep wearing a piece even after it is stained — even when little holes and rips start showing up?</p>
+      <h2 id="would-rather"><span>01</span>What you would rather wear</h2>
+      <p>It is easy to tell yourself this is what I want to wear. But what about what you would actually rather be wearing? I mean your actual, unapologetic self, the one who for some reason loves polka dots and stripes, and not all black and bulky boots. It is easy to say you like something because it is all around you.</p>
+      <p>A lot of that comes from worrying about who is looking. In a study published in 2000, students had to put on a Barry Manilow T-shirt, picked because it was embarrassing, and walk into a room of other students. They guessed <a href="https://www.psychologytoday.com/ie/blog/are-we-born-racist/201206/the-spotlight-effect" rel="noopener" target="_blank">about half the room</a> could say who was on the shirt. It was about a quarter. It worked the same way when the shirt was <a href="https://pubmed.ncbi.nlm.nih.gov/10707330/" rel="noopener" target="_blank">one that made them look good</a>. They still thought more people had noticed than really did.</p>
+      <p>So nobody is looking at you as hard as you think. That goes for the outfit you are scared to wear, and it goes for the one you put on to get a compliment. If that is the case, wear the polka dots.</p>
+      <p>And some of what you love is going to be ugly to other people. That is fine. Ugly is usually where your own taste starts, because nobody told you to like it. Here is the test I would use:</p>
+      <blockquote><p>If nobody you know was ever going to see it, would you still put it on?</p></blockquote>
+      <p>If the answer is yes, that one is yours.</p>
 
-      <p>That is the thing. Character, age, and wear are what create pure individuality. There is just something about throwing on your favorite shirt, or a pair of pants that sits on you right, that we forget when we are busy putting outfits together and hunting for pieces that will last.</p>
+      <h2 id="look-down"><span>02</span>Look down</h2>
+      <p>Look down at what you are wearing right now. What in your outfit do you reach for a couple of times a week, or just often in general? What does it take for you to keep wearing a piece even after it is stained, even when little holes and rips start showing up?</p>
+      <p>That is the thing. Character, age and wear are what create pure individuality. There is just something about throwing on your favorite shirt, or a pair of pants that sits on you right, that we forget when we are busy putting outfits together and hunting for pieces that will last.</p>
+      <p>We are also not giving our clothes the time. A 2017 report from the Ellen MacArthur Foundation found that people were wearing each piece <a href="https://www.mckinsey.com/capabilities/sustainability/our-insights/sustainability-blog/refashioning-clothings-environmental-impact" rel="noopener" target="_blank">36 percent fewer times</a> than they did 15 years before. That means a lot of clothes are gone before anything can happen to them. A shirt needs years with you before it looks like nobody else’s, and we are getting rid of it while it still looks like everybody’s.</p>
 
-      <div class="break">§</div>
+      <h2 id="one-year"><span>03</span>One year in the same jeans</h2>
+      <p>The best proof I found of this is in a port town in Hiroshima, Japan, called Onomichi. In January 2013 a project there started handing out new jeans to people who live and work in town. They wanted 100 people. <a href="https://forbesjapan.com/articles/detail/21506" rel="noopener" target="_blank">About 20 said yes</a>, because who wants to wear the same jeans for a year, and it almost ended there. Then a staff member who had only just moved to town went around asking people herself, and they ended up with about 270. There was a fisherman, the mayor, a head priest, a farmer, a carpenter, a nursery teacher and the owner of a ramen shop.</p>
+      <p>Everybody got <a href="https://forbesjapan.com/articles/detail/21506" rel="noopener" target="_blank">two pairs</a>. Every week one of them went off to be washed at a factory and then came back to the same person. That went on for a year, at work, doing whatever it is they do.</p>
+      <p>When the year was up you could tell who had been in them. The carpenter’s jeans were <a href="https://squareup.com/jp/ja/townsquare/onomichidenim" rel="noopener" target="_blank">broken down at the knees</a> from kneeling, with paint on them. Somebody who worked at a denim mill kept a tool for repairing thread in the right back pocket every day, and the tool left its own mark in the denim. The people who worked outside came back faded from the sun, and the people who worked inside stayed dark. Mikihiro Wada, who managed the project, put it like this:</p>
+      <blockquote><p>“No two pairs are the same color.”</p><cite>Mikihiro Wada, <a href="https://squareup.com/jp/ja/townsquare/onomichidenim" rel="noopener" target="_blank">talking to Square Japan</a>, translated from Japanese by SNAFU. He said 「二本として同じ色のデニムはなくて」, and that the story of the person who wore them is carved into each pair.</cite></blockquote>
+      <p>Then they sell them, and people pay for it. Forbes Japan had them at <a href="https://forbesjapan.com/articles/detail/21506" rel="noopener" target="_blank">¥26,800 to ¥48,000</a> a pair. An editor at the Japanese site ASCII bought some in 2022 for ¥39,380, and the tag told him who had them first. <a href="https://ascii.jp/elem/000/004/117/4117322/" rel="noopener" target="_blank">A hairdresser wore them</a> until they stopped fitting, and then a glass artisan finished the year. He went over them like a detective. The knees had gone pale from sitting down and standing up, the pockets had faded, and one leg twisted to the right.</p>
+      <p>Everybody started with new jeans from the same project and nobody’s came out the same. Not one person in that town had to try to look different. They went to work.</p>
 
-      <p>Individuality in clothing goes past just wearing something for a long time and letting it age. It is about finding something that speaks to you the same way it spoke to the person who made it. It is about harnessing that feeling you get when you cannot look away from a piece — something so captivating it almost feels like it already belongs on you.</p>
+      <h2 id="faking-it"><span>04</span>What it costs to fake it</h2>
+      <p>Now think about the jeans that come with all of that already on them. You know the ones, with the whiskers. Those are the pale lines that fan out from your hips, and on a real pair they come from you bending in the same spots over and over. TCB Jeans, who make denim in Japan, describe a whisker as <a href="https://tcbjeans.com/?p=55804" rel="noopener" target="_blank">light on the raised part and shadow in the valley</a>, and they say a good one takes time wearing them. When a factory puts them on, everybody who buys that pair gets the same lap.</p>
+      <p>That bothers me, but it is not the worst part. For years one of the ways to make new denim look old was to blast it with sand. In Turkey, the workers doing the blasting breathed it in and got silicosis, a lung disease that is <a href="https://www.sciencenews.org/blog/science-the-public/lung-disease-human-cost-worn-denim" rel="noopener" target="_blank">irreversible and can kill you</a>.</p>
+      <p>Doctors there followed 145 people who used to do that job. Four years later, <a href="https://stacks.cdc.gov/view/cdc/202116/cdc_202116_DS1.pdf" rel="noopener" target="_blank">nine of them were dead</a>, at an average age of 24. Of the ones who were still alive and came back to be checked, about 55 percent had silicosis at the start and about 96 percent had it by the end. The name of the study is “Silicosis Appears Inevitable Among Former Denim Sandblasters.” Turkey <a href="https://ecommons.cornell.edu/server/api/core/bitstreams/679586f1-d09e-488a-8ac1-904f8c44d95a/content" rel="noopener" target="_blank">banned sandblasting denim in 2009</a>.</p>
+      <blockquote><p>They were 24, and it was for a look you get for free by keeping your pants.</p></blockquote>
+      <p>I want to be careful here. I cannot tell you how the pair in front of you at the store was made, and sand is only one way of doing it. I am not saying every distressed jean hurt somebody. I am saying ask, and know that the worn-in look has a real way to get it and always has.</p>
 
-      <p>That is real individuality. That is what we should be reaching for in our day-to-day decisions about what we wear — not just what is new, and not just what might get us a compliment.</p>
+      <h2 id="ones-we-keep"><span>05</span>The ones we keep</h2>
+      <p>Kathleen Drohan has a gray Harvard sweatshirt that was never supposed to be hers. The night her mother was dying in the hospital, the room was cold, and one of the doctors gave her his. By morning her mother was gone. She meant to give the sweatshirt back and she never did. She wrote about it for <em>Worn Stories</em>, a book where Emily Spivack asked people about the one piece they could not let go of.</p>
+      <blockquote><p>“The stains are deeply set, the cuffs are frayed.”</p><cite>Kathleen Drohan, <a href="https://barnard.edu/magazine/summer-2016/sartorial-embrace" rel="noopener" target="_blank">in an excerpt from Worn Stories</a></cite></blockquote>
+      <p>She puts it on when she is home alone, and she cannot imagine replacing it. She also says her mother would have hated it. You could not sell that sweatshirt for much of anything, and there is nothing in any store that could take its place.</p>
+      <p>Yohji Yamamoto was after the same thing from the other side. In <em>Notebook on Cities and Clothes</em>, the 1989 film Wim Wenders made about him, he talks about August Sander’s old portraits of working people. He said they were wearing reality, and that this was his ideal of clothes, <a href="https://www.irenebrination.com/2020/01/17/yohji-yamamoto-maw-2020/" rel="noopener" target="_blank">“because people don’t consume the clothing.”</a> This is one of the great designers alive, and what he admired was something he could not make for you. He can cut the coat. You have to do the rest.</p>
+      <p>Individuality in clothing goes past just wearing something for a long time and letting it age, though. It is about finding something that speaks to you the same way it spoke to the person who made it. It is about harnessing that feeling you get when you cannot look away from a piece, something so captivating it almost feels like it already belongs on you. That is how you end up with something worth keeping for that long in the first place.</p>
 
+      <h2 id="no-choice"><span>06</span>When it was not a choice</h2>
+      <p>It would be easy to make all of this sound romantic, so I want to put this next to it.</p>
+      <p>In Aomori, up in the cold north of Japan, hemp was about all that would grow for cloth, and cotton was hard for ordinary people to get. So families kept patching what they had, and <a href="https://artscape.jp/report/review/10106866_1735.html" rel="noopener" target="_blank">handed the same cloth down for generations</a>. It is called boro, which means rags. A folklorist named Chuzaburo Tanaka spent about 40 years collecting it. One of the pieces is a sleeping cover called a donja, which a family would huddle under together, naked, to get through a winter night. It is layered with so many patches and so much hemp scrap that it weighs 14 kilos. That is about 31 pounds.</p>
+      <p>Those pieces have been shown in a museum in Tokyo, and people call them beautiful, and they are. But nobody who made them was going for a look. They were cold.</p>
+      <p>So a hole in your sleeve means one thing when you could go buy another shirt, and it means something else when you cannot. I try to remember that when I am telling people how good a worn-out shirt looks. What I take from boro is the respect. They looked at a scrap and saw something that still had use in it.</p>
+
+      <h2 id="check-me"><span>07</span>Check me on this</h2>
+      <p>I sell clothes, so check me on this. There is a Greg Lauren shirt coming to our shop that is chambray on top and blue plaid on the bottom, with raw edges where the two meet. The label sewn inside, written like somebody did it by hand, calls it a chambray and blue plaid studio shirt. It was made that way on purpose. We have Saint Laurent coming with rips and patches in it too.</p>
+      <p>So am I just doing the thing I spent a whole section complaining about? I have thought about where the line is, and this is where I land. Taking two cloths and making a shirt nobody had seen before is design. Printing a stranger’s knees on ten thousand pairs of jeans is a costume. You are allowed to disagree with me on where one turns into the other.</p>
+      <p>Either way, it is still not yours the day you buy it. Whatever a designer did to it, or whoever had it before you, that is their part. Yours starts when you put it on.</p>
+
+      <h2 id="where-to-start"><span>08</span>Where to start</h2>
+      <p><strong>Buy the plain pair.</strong> No whiskers, no holes, as dark as they come. Wear them to work, on the train, to your cousin’s house. Give it a year and see whose they are.</p>
+      <p><strong>Wait out one season.</strong> When something is everywhere, let it be everywhere without you for a few months. If you still want it when nobody is posting it, go get it.</p>
+      <p><strong>Wear the good one on a Tuesday.</strong> A piece you are saving is not getting any closer to being yours.</p>
+      <p><strong>Fix it before you replace it.</strong> You do not have to hide the repair either. A stitch you did yourself is one more thing nobody else’s has.</p>
+      <p><strong>Go look in person.</strong> You can search for a size and a brand. You cannot search for the piece that stops you.</p>
+      <p>That is real individuality. That is what we should be reaching for in our day-to-day decisions about what we wear, not just what is new, and not just what might get us a compliment.</p>
+      <p>So look down one more time, or go open the closet. Find the piece with the most wrong with it that you would still never give up. If you want to show it off, send it to <a href="https://instagram.com/snafusau" rel="noopener" target="_blank">@snafusau</a> and tell me what happened to it.</p>
       <p>The best stuff does not need to shout. It just needs to fit you exactly right.</p>
+
+      <p class="note"><strong>So you know:</strong> SNAFU sells secondhand clothes, including the Greg Lauren and Saint Laurent pieces mentioned here. A shorter version of this piece ran on July 21, 2026.</p>
+
+      <section class="sources" aria-labelledby="src">
+        <h2 id="src">Sources</h2>
+        <h3>The Onomichi Denim Project</h3>
+        <ul>
+          <li><a href="https://forbesjapan.com/articles/detail/21506" rel="noopener" target="_blank">Forbes Japan</a>, Yu Ohkoshi, June 11, 2018 (Japanese, <a href="https://forbesjapan-com.translate.goog/articles/detail/21506?_x_tr_sl=ja&amp;_x_tr_tl=en" rel="noopener" target="_blank">read it in English</a>)</li>
+          <li><a href="https://squareup.com/jp/ja/townsquare/onomichidenim" rel="noopener" target="_blank">Square Japan</a>, interview with Mikihiro Wada (Japanese, <a href="https://squareup-com.translate.goog/jp/ja/townsquare/onomichidenim?_x_tr_sl=ja&amp;_x_tr_tl=en" rel="noopener" target="_blank">read it in English</a>)</li>
+          <li><a href="https://ascii.jp/elem/000/004/117/4117322/" rel="noopener" target="_blank">ASCII.jp</a>, January 10, 2023 (Japanese, <a href="https://ascii-jp.translate.goog/elem/000/004/117/4117322/?_x_tr_sl=ja&amp;_x_tr_tl=en" rel="noopener" target="_blank">read it in English</a>)</li>
+        </ul>
+        <h3>Making new denim look old</h3>
+        <ul>
+          <li><a href="https://tcbjeans.com/?p=55804" rel="noopener" target="_blank">TCB Jeans</a>, on whiskers, December 2025 (Japanese and English)</li>
+          <li>Akgun and others, <a href="https://stacks.cdc.gov/view/cdc/202116/cdc_202116_DS1.pdf" rel="noopener" target="_blank">Silicosis Appears Inevitable Among Former Denim Sandblasters</a>, <em>CHEST</em>, 2015</li>
+          <li><a href="https://www.sciencenews.org/blog/science-the-public/lung-disease-human-cost-worn-denim" rel="noopener" target="_blank">Lung disease: A human cost of ‘worn’ denim</a>, Science News</li>
+          <li><a href="https://ecommons.cornell.edu/server/api/core/bitstreams/679586f1-d09e-488a-8ac1-904f8c44d95a/content" rel="noopener" target="_blank">Deadly Denim</a>, a report on sandblasting in Bangladesh, 2012, for the date of Turkey’s ban</li>
+        </ul>
+        <h3>People and the clothes they keep</h3>
+        <ul>
+          <li>Kathleen Drohan, <a href="https://barnard.edu/magazine/summer-2016/sartorial-embrace" rel="noopener" target="_blank">A Sartorial Embrace</a>, <em>Barnard Magazine</em>, summer 2016, from <em>Worn Stories</em> by Emily Spivack</li>
+          <li><a href="https://www.irenebrination.com/2020/01/17/yohji-yamamoto-maw-2020/" rel="noopener" target="_blank">Irenebrination</a>, January 17, 2020, quoting Yohji Yamamoto in <em>Notebook on Cities and Clothes</em></li>
+          <li><a href="https://artscape.jp/report/review/10106866_1735.html" rel="noopener" target="_blank">artscape</a>, on the boro collection of Chuzaburo Tanaka, February 2015 (Japanese, <a href="https://artscape-jp.translate.goog/report/review/10106866_1735.html?_x_tr_sl=ja&amp;_x_tr_tl=en" rel="noopener" target="_blank">read it in English</a>)</li>
+        </ul>
+        <h3>Research</h3>
+        <ul>
+          <li>Gilovich, Medvec and Savitsky, <a href="https://pubmed.ncbi.nlm.nih.gov/10707330/" rel="noopener" target="_blank">The spotlight effect in social judgment</a>, <em>Journal of Personality and Social Psychology</em>, 2000, with the percentages from <a href="https://www.psychologytoday.com/ie/blog/are-we-born-racist/201206/the-spotlight-effect" rel="noopener" target="_blank">Psychology Today</a></li>
+          <li>Ellen MacArthur Foundation, <em>A New Textiles Economy</em>, 2017, as <a href="https://www.mckinsey.com/capabilities/sustainability/our-insights/sustainability-blog/refashioning-clothings-environmental-impact" rel="noopener" target="_blank">summarized by McKinsey</a></li>
+        </ul>
+      </section>
 
     </article>
   </main>
@@ -325,7 +459,7 @@
       <p>What did you think?</p>
       <div class="snafu-vote" data-vote-ref="/news/editorial/worn-in/"></div>
       <button class="snafu-star" data-star-type="article" data-star-ref="/news/editorial/worn-in/" data-star-title="Worn In"
-              data-star-image="/assets/covers/worn-in.png" data-star-section="editorial" data-star-label="SAVE"></button>
+              data-star-image="/assets/covers/worn-in-jeans.png" data-star-section="editorial" data-star-label="SAVE"></button>
       <button class="share" type="button" id="share">SHARE</button>
     </div>
   </aside>
@@ -351,7 +485,7 @@
       var b = document.getElementById('share');
       if (!b) return;
       b.addEventListener('click', function () {
-        var url = document.querySelector('link[rel=canonical]').href, title = document.title.replace(/^SNAFU\. — /, '');
+        var url = document.querySelector('link[rel=canonical]').href, title = document.title.replace(/ \| SNAFU$/, '');
         if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
         navigator.clipboard.writeText(url).then(function () {
           b.textContent = 'LINK COPIED'; setTimeout(function () { b.textContent = 'SHARE'; }, 1800);
@@ -359,7 +493,7 @@
       });
     })();
   </script>
-  <script src="/js/account-layer.js" defer></script>
+
   <script src="/js/site.js" defer></script>
 </body>
 </html>
