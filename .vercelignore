@@ -1,0 +1,14 @@
+# Never published to snafu.quest. Notes, tooling and old configs stay in the repo only.
+*.md
+**/*.md
+Claude outputs
+backend
+scripts
+netlify
+netlify.toml
+deno.lock
+sort.sh
+.githooks
+.claude
+.env*
+__pycache__

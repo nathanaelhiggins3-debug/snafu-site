@@ -1,9 +1,9 @@
-# Netlify config for the SNAFU static site + checkout function.
-# The site is plain static files served from the repo root; the only
-# server-side piece is the Stripe checkout function.
+# Netlify only builds previews now. The live site is Vercel (www.snafu.quest).
+# Production here sends every visitor to the real site, and no copy publishes internal files.
 
 [build]
   publish = "."
-  functions = "netlify/functions"
+  command = "rm -rf ./*.md 'Claude outputs' backend scripts sort.sh deno.lock"
 
-# No build step — these are hand-edited static files.
+[context.production]
+  command = "rm -rf ./*.md 'Claude outputs' backend scripts sort.sh deno.lock && echo '/* https://www.snafu.quest/:splat 301!' > _redirects"

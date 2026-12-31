@@ -1,8 +1,15 @@
-// SNAFU first-look list. POST { email } → stored in Vercel Blob (snafu/subscribers.json).
+// SNAFU first-look list. POST { email } → stored in Vercel Blob.
+// Blob files are readable by anyone who knows their address, so the list lives at an address
+// made from a server secret, never one written in this repo. If LOOKS_EDITOR_SESSION_SECRET
+// ever changes, export the list from the Desk first: the address changes with it.
 // The Desk password can read the list: GET /api/subscribe (signed-in Desk cookie only).
 const crypto = require('crypto');
 
-const PATH = 'snafu/subscribers.json';
+const OLD_PATH = 'snafu/subscribers.json'; // the old, guessable address. Emptied by load() below.
+function listPath() {
+  const secret = process.env.LOOKS_EDITOR_SESSION_SECRET || process.env.BLOB_READ_WRITE_TOKEN;
+  return 'snafu/list-' + crypto.createHmac('sha256', secret).update('subscribers').digest('hex').slice(0, 40) + '.json';
+}
 const COOKIE = 'snafu_looks_desk';
 
 function send(res, status, body) {
@@ -27,16 +34,15 @@ function isEditor(req) {
   const expected = crypto.createHmac('sha256', process.env.LOOKS_EDITOR_SESSION_SECRET).update(expires).digest('base64url');
   return sig.length === expected.length && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
 }
-async function load() {
-  try {
-    const r = await fetch('https://' + storeId() + '.public.blob.vercel-storage.com/' + PATH + '?v=' + Date.now(), { cache: 'no-store' });
-    if (!r.ok) return [];
-    const d = await r.json();
-    return Array.isArray(d.subscribers) ? d.subscribers : [];
-  } catch { return []; }
+async function readList(path) {
+  const r = await fetch('https://' + storeId() + '.public.blob.vercel-storage.com/' + path + '?v=' + Date.now(), { cache: 'no-store' });
+  if (r.status === 404) return [];
+  if (!r.ok) throw new Error('Try again in a minute.'); // never treat an outage as an empty list
+  const d = await r.json();
+  return Array.isArray(d.subscribers) ? d.subscribers : [];
 }
-async function save(list) {
-  const r = await fetch('https://vercel.com/api/blob?pathname=' + encodeURIComponent(PATH), {
+async function writeList(path, list) {
+  const r = await fetch('https://vercel.com/api/blob?pathname=' + encodeURIComponent(path), {
     method: 'PUT',
     headers: {
       authorization: 'Bearer ' + process.env.BLOB_READ_WRITE_TOKEN,
@@ -54,13 +60,22 @@ async function save(list) {
   });
   if (!r.ok) throw new Error('Could not save.');
 }
+async function load() {
+  const [list, old] = await Promise.all([readList(listPath()), readList(OLD_PATH)]);
+  if (!old.length) return list;
+  const merged = old.concat(list.filter(s => !old.some(o => o.email === s.email)));
+  await save(merged);              // copy first,
+  await writeList(OLD_PATH, []);   // then empty the old address
+  return merged;
+}
+function save(list) { return writeList(listPath(), list); }
 
 module.exports = async (req, res) => {
   try {
     if (!process.env.BLOB_READ_WRITE_TOKEN) return send(res, 503, { message: 'Sign-ups open soon.' });
     if (req.method === 'GET') {
+      const list = await load(); // runs before the sign-in check so any visit finishes the move off the old address
       if (!isEditor(req)) return send(res, 401, { message: 'Sign in to the Desk first.' });
-      const list = await load();
       return send(res, 200, { count: list.length, subscribers: list });
     }
     if (req.method !== 'POST') return send(res, 405, { message: 'Method not allowed.' });
