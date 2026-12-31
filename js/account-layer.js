@@ -3,6 +3,7 @@
    Loads the shared account features in dependency order, once:
      snafu-auth  →  snafu-account (modal + header entry)
                  →  snafu-stars   (star buttons)
+                 →  snafu-votes   (like / dislike on stories)
                  →  snafu-new     (NEW badges)
 
    This is the "account layer only" bundle — NO topnav, NO CRT.
@@ -29,6 +30,7 @@
   loadOnce('snafu-auth-js', '/js/snafu-auth.js', function () {
     loadOnce('snafu-account-js', '/js/snafu-account.js', function () {
       loadOnce('snafu-stars-js', '/js/snafu-stars.js');
+      loadOnce('snafu-votes-js', '/js/snafu-votes.js');
     });
     loadOnce('snafu-new-js', '/js/snafu-new.js');
   });

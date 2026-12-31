@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gucci “Milked Like Cows” Video: What Was Said and Meant | SNAFU</title>
+  <meta name="description" content="The people running Gucci got recorded talking about their best customers. What was said, what they say they meant, and what I think about it." />
+  <meta name="snafu:published" content="2026-12-31" />
+  <meta name="snafu:image" content="/assets/covers/milked-like-cows.png" />
+  <meta name="snafu:share-image" content="/assets/og/milked-like-cows.png" />
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <meta name="theme-color" content="#0c1412">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SNAFU">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <script defer src="https://analytics.snafu.quest/script.js" data-website-id="664fa64b-2817-4e3f-9304-bb448b8d09cd"></script>
+
+  <style>
+  /* ============================================================
+     SNAFU — Article page (template)
+     Reader-first. The world holds the frame; the words hold the room.
+     Per article you edit:
+       - <title>, <meta description>
+       - --scene    (points at the desk's scene image)
+       - --cover    (points at the article's cover)
+       - the whole <article> block
+     ============================================================ */
+
+  :root {
+    --cream:  #f2e4c4;
+    --paper:  #efe0b8;
+    --ink:    #0c1412;
+    --gold:   #e3aa4d;
+    --wheat:  #e8d29a;
+    --wood:   #624225;
+    --moss:   #3f4726;
+    --floor:  #151f19;
+    --rose:   #814951;
+    --red:    #b8352b;
+    --px: 3px;
+    --display: 'Press Start 2P', monospace;
+    --ui:     'Pixelify Sans', monospace;
+    /* body-copy font: a real serif. Reading is not the place for pixels. */
+    --body:   'EB Garamond', 'Iowan Old Style', Georgia, serif;
+
+    /* CHANGE PER ARTICLE */
+    --scene: url('../../../assets/editorial.png');
+    --cover: url('../../../assets/covers/milked-like-cows.png');
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--floor);
+    color: var(--cream);
+    font-family: var(--body);
+    font-size: 19px;
+    line-height: 1.6;
+  }
+
+  /* ---------- SCENE BACKDROP (fixed, subtle) ---------- */
+  .scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: var(--scene) center / cover no-repeat, var(--floor);
+    image-rendering: pixelated;
+  }
+  .scene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(12,20,18,.72);
+    pointer-events: none;
+  }
+
+  /* ---------- NAV STRIP ---------- */
+  .strip {
+    position: sticky;
+    top: 52px;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px clamp(16px, 4vw, 32px);
+    background: rgba(12,20,18,.97);
+    border-bottom: var(--px) solid var(--moss);
+    font-family: var(--display);
+    font-size: 9px;
+    letter-spacing: .18em;
+    color: var(--cream);
+    text-transform: uppercase;
+  }
+  .strip a { color: var(--cream); text-decoration: none; }
+  .strip a:hover { color: var(--gold); }
+  .strip .back::before { content: '\25C2  '; color: var(--rose); }
+  .strip .desk { color: var(--gold); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: clamp(48px, 8vh, 96px) clamp(20px, 5vw, 40px) 32px;
+    text-align: center;
+  }
+
+  .hero .eyebrow {
+    font-family: var(--display);
+    font-size: 10px;
+    letter-spacing: .3em;
+    color: var(--gold);
+    margin-bottom: 24px;
+    text-shadow: var(--px) var(--px) 0 var(--ink);
+  }
+  .hero .eyebrow .dot { color: var(--rose); }
+
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(28px, 5.5vw, 60px);
+    line-height: 1.05;
+    color: var(--wheat);
+    letter-spacing: .04em;
+    text-shadow: 3px 3px 0 var(--red);
+  }
+
+  .hero .byline {
+    margin-top: 28px;
+    font-family: var(--ui);
+    font-size: 15px;
+    letter-spacing: .1em;
+    color: var(--cream);
+    opacity: .82;
+  }
+  .hero .byline em { color: var(--gold); font-style: normal; }
+
+  /* ---------- COVER PLATE ---------- */
+  .cover {
+    position: relative;
+    z-index: 2;
+    max-width: 420px;
+    margin: 40px auto 56px;
+    aspect-ratio: 4 / 5;
+    background: var(--cover) center / cover no-repeat, var(--floor);
+    image-rendering: pixelated;
+    border: var(--px) solid var(--ink);
+    box-shadow:
+      calc(var(--px)*2) calc(var(--px)*3) 0 rgba(2,2,0,.75),
+      0 0 60px 8px rgba(227,170,77,.15);
+  }
+
+  /* ---------- BODY ---------- */
+  .body {
+    position: relative;
+    z-index: 2;
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 32px);
+  }
+
+  /* The reading surface — a solid cream plate over the darkened forest.
+     Paper in the world. Reading, not exploring. */
+  .paper {
+    background: var(--paper);
+    color: #1a140c;
+    border: var(--px) solid var(--ink);
+    box-shadow:
+      calc(var(--px)*2) calc(var(--px)*3) 0 rgba(2,2,0,.7);
+    padding: clamp(32px, 5vw, 56px) clamp(24px, 5vw, 48px);
+  }
+
+  .paper p {
+    margin-bottom: 1.25em;
+  }
+  .paper p:first-of-type::first-letter {
+    /* drop cap — a small piece of grandeur without shouting */
+    font-family: var(--display);
+    font-size: 2.4em;
+    line-height: .9;
+    float: left;
+    margin: 6px 10px 0 0;
+    color: var(--rose);
+  }
+  .paper em, .paper i { font-style: italic; }
+
+  /* Section marker — a rule with a rose diamond, subtle in-world break */
+  .break {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 2em 0;
+    color: var(--rose);
+    font-family: var(--display);
+    font-size: 8px;
+    letter-spacing: .4em;
+  }
+  .break::before, .break::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: rgba(129,73,81,.4);
+  }
+
+  /* ---------- COLOPHON / FOOT ---------- */
+  .foot {
+    position: relative;
+    z-index: 2;
+    max-width: 660px;
+    margin: 40px auto 60px;
+    padding: 24px clamp(20px, 5vw, 32px);
+    text-align: center;
+    color: var(--cream);
+  }
+  .foot .marker {
+    font-family: var(--display);
+    font-size: 9px;
+    letter-spacing: .3em;
+    color: var(--gold);
+    margin-bottom: 14px;
+    text-shadow: var(--px) var(--px) 0 var(--ink);
+  }
+  .foot .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 22px;
+    font-family: var(--display);
+    font-size: 8px;
+    letter-spacing: .18em;
+    opacity: .78;
+    text-shadow: var(--px) var(--px) 0 var(--ink);
+  }
+  .foot a { color: var(--gold); text-decoration: none; }
+  .foot a:hover { color: var(--cream); }
+
+
+  /* ---------- NEWS BREAKDOWN PARTS ---------- */
+  .hero h1 { line-height: 1.25; }
+  .standfirst { max-width: 560px; margin: 26px auto 0; font-family: var(--ui); font-size: 20px; line-height: 1.45; color: var(--cream); }
+  .cover { margin: 28px auto 32px; }
+  .cover img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+  .credit { position: relative; z-index: 2; margin: -20px auto 32px; text-align: center; font-family: var(--ui); font-size: 14px; color: var(--wheat); opacity: .85; }
+  .paper p:first-of-type::first-letter { font: inherit; float: none; margin: 0; color: inherit; }
+  .paper p.lead::first-letter { font-family: var(--display); font-size: 2.4em; line-height: .9; float: left; margin: 6px 10px 0 0; color: var(--rose); }
+  .paper h2 { margin: 2em 0 .7em; font-family: var(--display); font-size: 17px; font-weight: 400; line-height: 1.55; color: #1a140c; scroll-margin-top: 118px; }
+  .paper h2 span { display: block; margin-bottom: 6px; font-size: 11px; color: var(--rose); }
+  .paper a { color: #7c2f22; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: break-word; }
+  .paper a:hover { background: #1a140c; color: var(--paper); }
+  .paper :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .box { margin: 0 0 1.6em; padding: 18px 20px; background: #f7edd2; border: 2px solid #1a140c; }
+  .box h2 { margin: 0 0 10px; font-size: 12px; }
+  .box ul, .box ol { padding-left: 1.15em; }
+  .box li { margin: 0 0 .5em; line-height: 1.45; }
+  .box li:last-child { margin: 0; }
+  .box nav a, nav.box a { display: inline-block; padding: 3px 0; }
+  .paper blockquote { margin: 1.8em 0; padding: 4px 0 4px 20px; border-left: 6px solid var(--red); }
+  .paper blockquote p { margin: 0 0 10px; font-size: 1.55em; line-height: 1.22; font-weight: 500; }
+  .paper blockquote cite { display: block; font-size: .92em; font-style: normal; line-height: 1.4; color: #5c4630; }
+  .bag { margin: 1.6em 0; border: 2px solid #1a140c; background: #f7edd2; }
+  .bag dl { display: grid; }
+  .bag dl > div { padding: 16px 18px; border-bottom: 2px solid #1a140c; }
+  .bag dt { margin-bottom: 8px; line-height: 1.35; color: #5c4630; }
+  .bag dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-family: var(--display); font-size: 15px; line-height: 1.6; }
+  .bag dd b { margin-left: auto; font-size: 13px; font-weight: 400; }
+  .bag .rise { color: #a02a20; } .bag .fall { color: #2f5a3c; }
+  .bag figcaption { padding: 12px 18px; font-size: .88em; line-height: 1.45; color: #5c4630; }
+  .note { padding: 14px 16px; background: #f7edd2; border: 2px solid #1a140c; font-size: .95em; }
+  .sources { font-size: .93em; }
+  .sources h3 { margin: 1.3em 0 .5em; font-family: var(--ui); font-size: 18px; font-weight: 600; }
+  .sources ul { padding-left: 1.1em; }
+  .sources li { margin-bottom: .55em; line-height: 1.45; }
+
+  /* ---------- VOTE / SAVE / SHARE ---------- */
+  .act { position: relative; z-index: 2; max-width: 660px; margin: 24px auto 0; padding: 0 clamp(20px, 5vw, 32px); }
+  .act-in { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 10px; background: rgba(12,20,18,.92); border: var(--px) solid var(--cream); }
+  .act-in p { width: 100%; padding: 6px 10px 2px; font-family: var(--ui); font-size: 18px; }
+  .act .snafu-star, .act .share { gap: 9px; min-height: 46px; padding: 0 10px; font-family: var(--ui); font-size: 18px; font-weight: 600; line-height: 1; color: var(--cream); }
+  .act .share { width: 100%; margin-top: 6px; cursor: pointer; background: none; border: 2px solid #5b6a60; border-radius: 0; padding: 0 14px; }
+  .act .share:hover, .act .share:focus-visible { border-color: var(--gold); }
+  .next { position: relative; z-index: 2; max-width: 660px; margin: 16px auto 36px; padding: 0 clamp(20px, 5vw, 32px); }
+  .next a { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: center; padding: 10px; color: var(--cream); text-decoration: none; background: rgba(12,20,18,.92); border: 2px solid #5b6a60; font-family: var(--ui); }
+  .next a:hover, .next a:focus-visible { border-color: var(--gold); }
+  .next img { width: 92px; height: 115px; object-fit: cover; image-rendering: pixelated; display: block; }
+  .next small { display: block; font-size: 15px; color: var(--gold); }
+  .next b { display: block; margin: 3px 0; font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .next span span { display: block; font-size: 16px; line-height: 1.35; color: var(--wheat); }
+  .strip { line-height: 1.5; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  </style>
+<script src="/js/pixels.js"></script>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://www.snafu.quest/news/editorial/milked-like-cows/">
+  <meta property="og:site_name" content="SNAFU">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Gucci “Milked Like Cows” Video: What Was Said and Meant">
+  <meta property="og:description" content="The people running Gucci got recorded talking about their best customers. What was said, what they say they meant, and what I think about it.">
+  <meta property="og:url" content="https://www.snafu.quest/news/editorial/milked-like-cows/">
+  <meta property="og:image" content="https://www.snafu.quest/assets/og/milked-like-cows.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta name="author" content="Nathanael Higgins">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Gucci “Milked Like Cows” Video: What Was Said and Meant", "description": "The people running Gucci got recorded talking about their best customers. What was said, what they say they meant, and what I think about it.", "image": ["https://www.snafu.quest/assets/og/milked-like-cows.png"], "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Nathanael Higgins", "url": "https://www.snafu.quest/about/"}, "publisher": {"@type": "Organization", "name": "SNAFU", "logo": {"@type": "ImageObject", "url": "https://www.snafu.quest/assets/icon-512.png"}}, "mainEntityOfPage": "https://www.snafu.quest/news/editorial/milked-like-cows/"}</script>
+  <!-- seo:end -->
+</head>
+<body>
+
+  <div class="scene" aria-hidden="true"></div>
+
+  <nav class="strip" aria-label="Nav">
+    <a class="back" href="/news/">All news</a>
+    <span class="desk">SNAFU · News</span>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">News <span class="dot">·</span> 31 Dec 2026 <span class="dot">·</span> 8 min</div>
+    <h1>Milked Like Cows</h1>
+    <p class="standfirst">The people running Gucci got recorded talking about their best customers. This is what was said, what they say they meant, and why loving clothes should never make you livestock.</p>
+    <div class="byline">by <em>Nathanael Higgins</em></div>
+  </header>
+
+  <figure class="cover" style="background: var(--floor)"><img src="/assets/covers/milked-like-cows.png" width="1080" height="1350" alt="Pixel art of a cow-print handbag hanging in a barn, dropping gold coins from an udder into a full metal pail, with a price tag showing a red up arrow"></figure>
+  <p class="credit">Illustration: SNAFU</p>
+
+  <main class="body">
+    <article class="paper">
+
+      <section class="box" aria-labelledby="short">
+        <h2 id="short">The short version</h2>
+        <ul>
+          <li>The CEO of Kering, the company that owns Gucci, told Gucci staff that the brand’s biggest spenders get milked like cows.</li>
+          <li>At the same meeting, the CEO of Gucci said the price of the GG Marmont bag went up while the leather in it got cheaper.</li>
+          <li>Both have apologized, and both say the clips leave out what they meant.</li>
+          <li>The facts here are linked to where they came from. The opinions are mine.</li>
+        </ul>
+      </section>
+
+      <nav class="box" aria-labelledby="toc">
+        <h2 id="toc">In this piece</h2>
+        <ol>
+          <li><a href="#what-was-said">What was said</a></li><li><a href="#the-bag">The bag</a></li><li><a href="#what-they-meant">What they say they meant</a></li><li><a href="#the-rulebook">There is a rulebook for this</a></li><li><a href="#the-lights">Who keeps the lights on</a></li><li><a href="#lost-in-it">Loving it or lost in it</a></li><li><a href="#what-id-want">What I would want to hear</a></li>
+        </ol>
+      </nav>
+
+      <p class="lead">I always like to preface these editorials with the same statement: I am no one special, and my opinion is purely my opinion. This is not a hate piece on Gucci. I am going to lay out what was said in a respectful manner and link where it came from, and you may or may not see them in a different light after. Then I will tell you what I think, because I do have something to say about it.</p>
+
+      <h2 id="what-was-said"><span>01</span>What was said</h2>
+      <p>On December 4, Kering CEO Luca de Meo and Gucci CEO Francesca Bellettini held a meeting with Gucci employees at the brand’s headquarters in Scandicci, outside of Florence. It ran for <a href="https://www.ilpost.it/2026/12/30/video-gucci-de-meo-bellettini-kering/" rel="noopener" target="_blank">an hour and a half and was streamed to staff</a>. It was an internal meeting, so it was never meant for you and me to hear.</p>
+      <p>Then clips started showing up on Instagram, three so far. In the one that came out on December 29, de Meo is talking about the VICs, which stands for very important clients. These are the people spending anywhere from €20,000 to €100,000 a year on the brand. He calls them crazy. He says <a href="https://abcnews.com/Business/wireStory/gucci-faces-backlash-after-executives-customers-ripped-off-139256697" rel="noopener" target="_blank">you would have to have some kind of illness</a> to spend like that, and that the company likes them a lot. And then he says this:</p>
+      <blockquote>
+        <p>“You milk them like cows until they’re exhausted.”</p>
+        <cite>Luca de Meo, CEO of Kering, translated from Italian by the <a href="https://abcnews.com/Business/wireStory/gucci-faces-backlash-after-executives-customers-ripped-off-139256697" rel="noopener" target="_blank">Associated Press</a></cite>
+      </blockquote>
+      <p>He was speaking Italian, so the wording moves a little depending on who translated it. In the Italian press it reads <a href="https://www.laconceria.it/lusso/il-corsera-intervista-bellettini-spunta-un-altro-video-di-de-meo/" rel="noopener" target="_blank"><span lang="it">“li mungi come delle mucche fino all’esaurimento.”</span></a> Word for word, that is “you milk them like cows until exhaustion.” The cows are in every version I read.</p>
+      <p>The next day Kering stock <a href="https://www.ilpost.it/2026/12/30/video-gucci-de-meo-bellettini-kering/" rel="noopener" target="_blank">fell as much as 4 percent</a>, to its lowest point in ten years.</p>
+
+      <h2 id="the-bag"><span>02</span>The bag</h2>
+      <p>The other clip people are talking about is on the GG Marmont, one of the best-known bags Gucci makes. Bellettini told the room what happened to it between the day it launched and the day her team took over.</p>
+      <figure class="bag">
+        <dl>
+          <div><dt>Price in the store, 2016 to 2025</dt><dd>€1,700 <span aria-label="to">→</span> €2,300 <b class="rise">▲ about 35%</b></dd></div>
+          <div><dt>Leather, per square foot, 2016 to 2025</dt><dd>€80 <span aria-label="to">→</span> €40 <b class="fall">▼ 50%</b></dd></div>
+        </dl>
+        <figcaption>Her figures for the GG Marmont, as reported by the <a href="https://abcnews.com/Business/wireStory/gucci-faces-backlash-after-executives-customers-ripped-off-139256697" rel="noopener" target="_blank">Associated Press</a> and <a href="https://www.ilpost.it/2026/12/30/video-gucci-de-meo-bellettini-kering/" rel="noopener" target="_blank">Il Post</a>. The first price was just over €1,700.</figcaption>
+      </figure>
+      <p>So Gucci found a way to make the bag for less and then charged more for it. What went into it dropped, and the price went up anyway. She told staff <a href="https://www.ilpost.it/2026/12/30/video-gucci-de-meo-bellettini-kering/" rel="noopener" target="_blank">the quality was brought down to make bigger margins</a>, and her own conclusion was <a href="https://www.lapresse.it/economia/2026/12/30/gucci-lad-bellettini-fa-mea-culpa-mi-rammarico-per-le-espressioni-usate/" rel="noopener" target="_blank"><span lang="it">“abbiamo fregato il consumatore.”</span></a> The English press translated that as we ripped off the consumer.</p>
+      <p>An Italian consumer group called Codacons has <a href="https://globalbankingandfinance.com/gucci-ceo-regrets-choice-words-leaked-video-remarks-taken" rel="noopener" target="_blank">filed a complaint</a> with the country’s competition authority, asking if buyers were misled about the quality and value of the bag. That is a complaint and not a ruling, so keep that in mind.</p>
+
+      <h2 id="what-they-meant"><span>03</span>What they say they meant</h2>
+      <p>I said I would be respectful about this, so this part matters just as much as the quotes.</p>
+      <p>De Meo <a href="https://abcnews.com/Business/wireStory/gucci-faces-backlash-after-executives-customers-ripped-off-139256697" rel="noopener" target="_blank">apologized in a video</a> on December 30. He said his words went too far, and that he meant them as criticism of his own company for taking its most loyal clients for granted and giving them too little back. There is something to that. The clip opens with him describing how the company <a href="https://www.laconceria.it/lusso/il-corsera-intervista-bellettini-spunta-un-altro-video-di-de-meo/" rel="noopener" target="_blank">looked at its customers over the last ten years</a>, and people close to Kering say he was <a href="https://it.euronews.com/2026/12/30/gucci-nella-bufera-lad-bellettini-si-scusa-ma-in-nuovo-video-de-meo-dice-i-clienti-sono-mu" rel="noopener" target="_blank">criticizing that way of working and not defending it</a>. But that clip is <a href="https://www.nicolaporro.it/economia-finanza/ef-economia/gucci-nuovo-video-di-de-meo-i-clienti-piu-ricchi-matti-da-mungere-come-mucche/" rel="noopener" target="_blank">46 seconds</a> of a meeting that ran for an hour and a half. Nobody outside of that meeting can tell you for sure.</p>
+      <p>The Pinault family, which owns 42 percent of Kering, says <a href="https://iol.co.za/lifestyle/2026-12-31-video-luca-de-meo-apologises-for-calling-guccis-wealthiest-customers-cows/" rel="noopener" target="_blank">he still has its confidence</a>.</p>
+      <p>Bellettini told Corriere della Sera that she regrets using <a href="https://www.forbes.com.au/news/leadership/gucci-kering-ceo-crazies-clients-ripped-off/" rel="noopener" target="_blank">“an expression that was not fair to our clients.”</a> She also says she was talking about <a href="https://www.laconceria.it/lusso/il-corsera-intervista-bellettini-spunta-un-altro-video-di-de-meo/" rel="noopener" target="_blank">an older version of the bag, that leather is only one part of the cost, and that the newer one uses better leather at the same price</a>. She has run Gucci <a href="https://www.ilpost.it/2026/12/30/video-gucci-de-meo-bellettini-kering/" rel="noopener" target="_blank">since September 2025, after two years as deputy CEO at Kering</a>, and by her telling the change happened before her team got there.</p>
+      <p>You should also know who posted the clips. Carmine Rotondaro used to run tax and real estate for Kering. He was fired in 2016 and he is <a href="https://www.ilpost.it/2026/12/30/video-gucci-de-meo-bellettini-kering/" rel="noopener" target="_blank">suing the company for €80 million</a>. That does not make the videos fake, and both CEOs have apologized for what is in them. It does mean the person deciding which parts you get to see has his own reasons.</p>
+
+      <h2 id="the-rulebook"><span>04</span>There is a rulebook for this</h2>
+      <p>This is the part that got me.</p>
+      <p>Charging more to people who love you is a strategy, and it is written down. Two HEC Paris professors, Jean-Noël Kapferer and Vincent Bastien, wrote a book called <em>The Luxury Strategy</em> with a list of what they call the anti-laws of marketing. Number 13 is <a href="https://brandingstrategyinsider.com/the-anti-laws-of-luxury-marketing-13/" rel="noopener" target="_blank">“Raise your prices as time goes on in order to increase demand.”</a></p>
+      <p>So the price going up is the plan. But keep reading. Kapferer says the extra profit is supposed to go <a href="https://brandingstrategyinsider.com/the-anti-laws-of-luxury-marketing-13/" rel="noopener" target="_blank">back into quality and advertising</a>. And number 23 on that same list is <a href="https://brandingstrategyinsider.com/author/jean-noel-kapferer/" rel="noopener" target="_blank">“Do not look for cost reduction.”</a></p>
+      <p>By the standards of the people who wrote the rulebook, what Bellettini described is luxury done wrong. They kept the rule that brings the money in and dropped the ones that protect the person paying.</p>
+      <p>And it is not only Gucci. HSBC found that the average price of luxury goods in Europe went up <a href="https://businessoffashion.com/opinions/luxury/reality-check-luxurys-price-hikes-are-unsustainable/" rel="noopener" target="_blank">52 percent since 2019</a>. Bain estimates that <a href="https://www.bain.com/insights/luxury-in-transition-securing-future-growth" rel="noopener" target="_blank">about 50 million people</a> stopped buying luxury between 2022 and 2024.</p>
+      <p>In October 2025 the European Commission <a href="https://transition-pathways.europa.eu/retail/policy/commission-fines-fashion-brands-gucci-chloe-and-loewe-over-eu157-million" rel="noopener" target="_blank">fined Gucci</a> for controlling what independent stores could charge for its products. It was <a href="https://finance.yahoo.com/news/eu-fines-gucci-chlo-loewe-111752280.html" rel="noopener" target="_blank">€119.7 million, for the years 2015 to 2023</a>, and that was after it was cut in half because Gucci cooperated. So when somebody tells you the price is just the price, know that keeping it there was a whole job, and regulators fined them for how they did it.</p>
+
+      <h2 id="the-lights"><span>05</span>Who keeps the lights on</h2>
+      <p>Before, when something had a high price and you desired it because you really enjoyed it, chances are the price tag was closer to what the piece was worth. You were paying for the construction, the fabric, the details and the hands that made it. It is hard to feel that sure about something off the rack or on Gucci’s website after the person running Gucci tells you what happened to the leather.</p>
+      <p>Bain says the top clients are <a href="https://www.bain.com/insights/luxury-in-transition-securing-future-growth" rel="noopener" target="_blank">just over 2 percent of luxury customers and make 45 percent of the purchases</a>. It was 35 percent in 2021. The same report says those clients feel less taken care of than they used to. So the people being called cows are the ones who keep the lights on and the money flowing, and they were already saying it felt more like a transaction.</p>
+      <p>These are people who arguably love and respect the brand and its heritage so much that they will buy no matter how much money they have, or if it hurts them financially or not, because they want to support something they truly enjoy. And the company on the other side of that gets to eat off of someone’s love.</p>
+      <p>People will say that if you cannot afford it, it does not matter to you, and if you can afford it, the price will not affect you either. That is exactly how it keeps going up. Nobody in that sentence is thinking about the customer in a way that is not sucking the financial life out of them. Where is the remorse?</p>
+
+      <h2 id="lost-in-it"><span>06</span>Loving it or lost in it</h2>
+      <p>And do not get me wrong, there are people with ridiculous amounts of money. Spending 10k is how some of them unwind, and there is always going to be somebody who spends it no matter what the price is. I am not here to count anybody’s money. But to view a person as a cow because they choose to spend it with you is something else.</p>
+      <p>There is another kind of customer, and this is where it gets serious for me. De Meo said you would have to have some kind of illness to spend like that. For some people it is one. Researchers went through studies from 16 countries and put compulsive buying at <a href="https://pubmed.ncbi.nlm.nih.gov/26517309/" rel="noopener" target="_blank">about 1 in 20 adults</a>. I am not saying that is who he was talking about. I am saying that if you think your best customers might be sick, the next sentence should not be about milking them.</p>
+      <p>Another review, covering <a href="https://pubmed.ncbi.nlm.nih.gov/25347131/" rel="noopener" target="_blank">259 different samples</a>, found that the more people build their life around money and possessions, the lower their well-being tends to be.</p>
+      <p>That is why it is so important to know the distinction. Loving clothes and being lost in consumption look the same from the outside. It is the same bag and the same receipt. When you love a piece you can say why. You know who made it, how it is put together and what you have done in it. When you are lost in it, the reason is that it is new, or that it is Gucci, or that you needed to feel something that day.</p>
+      <p>So before you pay, ask yourself which one it is. Would you still want it with the name taken off? Would you still be wearing it in five years? I wrote about that second one in <a href="/news/editorial/worn-in/">Worn In</a>, and I think it is the best protection you have. And if the honest answer is that you cannot stop, talk to somebody you trust. That is bigger than clothes.</p>
+
+      <h2 id="what-id-want"><span>07</span>What I would want to hear</h2>
+      <p>Even if he meant it as criticism, how casually it came out tells me the passion, love and desire a person should have in that position was not in the room that day. It sounded like feed, feed, feed the masses in hopes of making more money, with zero concern for the person on the other end. It sounded like the only questions were how much of the collection can we sell and how much can we raise the price on the next one. I did not hear anything about the people who wear it, what they do in it, or how they connect with other people over it.</p>
+      <p>I think it is a shady and messed up mindset to look at how much somebody loves what you make and see room to charge them more for less. At the very least it is nasty of a company, regardless of its financial bounds and goals. It is also a selfish way to operate with the resources they have at their disposal, because they could be putting them into the client, the leather and the people making the bags. The picture I got instead was a client exhausted from spending every dime in their checking, savings and credit, you name it, to get the new collection for the season.</p>
+      <p>De Meo said they gave their most loyal clients too little back, and I believe him on that. So I would want to hear what they are giving back. Tell people what the leather costs now. Tell them what changed in the bag and when. If somebody bought the €2,300 one with the €40 leather, tell them that is the one they have.</p>
+      <p>It is things like this that I try to bring awareness to, even in the smallest scale of just talking about it. You can love a brand with everything you have. Just know what is in the bag before they tell you what it is worth.</p>
+
+      <p class="note"><strong>So you know:</strong> SNAFU sells secondhand clothes, and secondhand Saint Laurent is coming to the shop. Kering owns Saint Laurent too, and Bellettini was <a href="https://hypebeast.com/2016/4/saint-laurent-anthony-vaccarello" rel="noopener" target="_blank">running Saint Laurent in 2016</a>, before she ran Gucci.</p>
+
+      <section class="sources" aria-labelledby="src">
+        <h2 id="src">Sources</h2>
+        <h3>The meeting, the clips and the apologies</h3>
+        <ul>
+          <li><a href="https://abcnews.com/Business/wireStory/gucci-faces-backlash-after-executives-customers-ripped-off-139256697" rel="noopener" target="_blank">Associated Press via ABC News</a>, Colleen Barry, December 30, 2026</li>
+          <li><a href="https://iol.co.za/lifestyle/2026-12-31-video-luca-de-meo-apologises-for-calling-guccis-wealthiest-customers-cows/" rel="noopener" target="_blank">AFP via IOL</a>, December 31, 2026</li>
+          <li><a href="https://globalbankingandfinance.com/gucci-ceo-regrets-choice-words-leaked-video-remarks-taken" rel="noopener" target="_blank">Reuters via Global Banking &amp; Finance Review</a>, December 30, 2026</li>
+          <li><a href="https://www.forbes.com.au/news/leadership/gucci-kering-ceo-crazies-clients-ripped-off/" rel="noopener" target="_blank">Forbes Australia</a>, Mary Whitfill Roeloffs, December 31, 2026</li>
+          <li><a href="https://www.ilpost.it/2026/12/30/video-gucci-de-meo-bellettini-kering/" rel="noopener" target="_blank">Il Post</a>, December 30, 2026 (Italian, <a href="https://www-ilpost-it.translate.goog/2026/12/30/video-gucci-de-meo-bellettini-kering/?_x_tr_sl=it&amp;_x_tr_tl=en" rel="noopener" target="_blank">read it in English</a>)</li>
+          <li><a href="https://www.laconceria.it/lusso/il-corsera-intervista-bellettini-spunta-un-altro-video-di-de-meo/" rel="noopener" target="_blank">La Conceria</a>, the Italian tanning industry’s trade paper, December 30, 2026 (Italian, <a href="https://www-laconceria-it.translate.goog/lusso/il-corsera-intervista-bellettini-spunta-un-altro-video-di-de-meo/?_x_tr_sl=it&amp;_x_tr_tl=en" rel="noopener" target="_blank">read it in English</a>)</li>
+          <li><a href="https://www.lapresse.it/economia/2026/12/30/gucci-lad-bellettini-fa-mea-culpa-mi-rammarico-per-le-espressioni-usate/" rel="noopener" target="_blank">LaPresse</a>, December 30, 2026 (Italian, <a href="https://www-lapresse-it.translate.goog/economia/2026/12/30/gucci-lad-bellettini-fa-mea-culpa-mi-rammarico-per-le-espressioni-usate/?_x_tr_sl=it&amp;_x_tr_tl=en" rel="noopener" target="_blank">read it in English</a>)</li>
+          <li><a href="https://it.euronews.com/2026/12/30/gucci-nella-bufera-lad-bellettini-si-scusa-ma-in-nuovo-video-de-meo-dice-i-clienti-sono-mu" rel="noopener" target="_blank">Euronews Italia</a>, December 30, 2026 (Italian, <a href="https://it-euronews-com.translate.goog/2026/12/30/gucci-nella-bufera-lad-bellettini-si-scusa-ma-in-nuovo-video-de-meo-dice-i-clienti-sono-mu?_x_tr_sl=it&amp;_x_tr_tl=en" rel="noopener" target="_blank">read it in English</a>)</li>
+          <li><a href="https://www.nicolaporro.it/economia-finanza/ef-economia/gucci-nuovo-video-di-de-meo-i-clienti-piu-ricchi-matti-da-mungere-come-mucche/" rel="noopener" target="_blank">NicolaPorro.it</a>, December 30, 2026 (Italian, <a href="https://www-nicolaporro-it.translate.goog/economia-finanza/ef-economia/gucci-nuovo-video-di-de-meo-i-clienti-piu-ricchi-matti-da-mungere-come-mucche/?_x_tr_sl=it&amp;_x_tr_tl=en" rel="noopener" target="_blank">read it in English</a>)</li>
+        </ul>
+        <h3>Luxury pricing</h3>
+        <ul>
+          <li>Jean-Noël Kapferer, <a href="https://brandingstrategyinsider.com/the-anti-laws-of-luxury-marketing-13/" rel="noopener" target="_blank">The Anti-Laws of Luxury Marketing #13</a>, 2009, and <a href="https://brandingstrategyinsider.com/author/jean-noel-kapferer/" rel="noopener" target="_blank">the rest of the series</a>, Branding Strategy Insider</li>
+          <li>Vincent Bastien, <a href="https://mena.entrepreneur.com/marketing/marketing-to-a-high-end-consumer-using-the-luxury-strategy/250745" rel="noopener" target="_blank">Marketing to a High-End Consumer, Using the Luxury Strategy</a>, Entrepreneur</li>
+          <li><a href="https://www.bain.com/insights/luxury-in-transition-securing-future-growth" rel="noopener" target="_blank">Luxury in Transition: Securing Future Growth</a>, Bain &amp; Company, January 2025</li>
+          <li><a href="https://businessoffashion.com/opinions/luxury/reality-check-luxurys-price-hikes-are-unsustainable/" rel="noopener" target="_blank">Luxury’s Price Hikes Are Unsustainable</a>, The Business of Fashion, with HSBC’s figures</li>
+          <li><a href="https://transition-pathways.europa.eu/retail/policy/commission-fines-fashion-brands-gucci-chloe-and-loewe-over-eu157-million" rel="noopener" target="_blank">EU Retail Platform</a> and <a href="https://finance.yahoo.com/news/eu-fines-gucci-chlo-loewe-111752280.html" rel="noopener" target="_blank">Yahoo Finance</a> on the European Commission fine, October 2025</li>
+          <li><a href="https://hypebeast.com/2016/4/saint-laurent-anthony-vaccarello" rel="noopener" target="_blank">Hypebeast</a>, on Bellettini at Saint Laurent, April 2016</li>
+        </ul>
+        <h3>Research on consumption</h3>
+        <ul>
+          <li>Maraz, Griffiths and Demetrovics, <a href="https://pubmed.ncbi.nlm.nih.gov/26517309/" rel="noopener" target="_blank">The prevalence of compulsive buying: a meta-analysis</a>, <em>Addiction</em>, 2016</li>
+          <li>Dittmar, Bond, Hurst and Kasser, <a href="https://pubmed.ncbi.nlm.nih.gov/25347131/" rel="noopener" target="_blank">The relationship between materialism and personal well-being: a meta-analysis</a>, <em>Journal of Personality and Social Psychology</em>, 2014</li>
+        </ul>
+      </section>
+
+    </article>
+  </main>
+
+  <aside class="act" aria-label="Vote, save or share">
+    <div class="act-in">
+      <p>What did you think?</p>
+      <div class="snafu-vote" data-vote-ref="/news/editorial/milked-like-cows/"></div>
+      <button class="snafu-star" data-star-type="article" data-star-ref="/news/editorial/milked-like-cows/" data-star-title="Milked Like Cows"
+              data-star-image="/assets/covers/milked-like-cows.png" data-star-section="editorial" data-star-label="SAVE"></button>
+      <button class="share" type="button" id="share">SHARE</button>
+    </div>
+  </aside>
+
+  <nav class="next" aria-label="Read next">
+    <a href="/news/editorial/worn-in/"><img src="/assets/covers/worn-in.png" alt="" loading="lazy" width="92" height="115">
+      <span><small>READ NEXT</small><b>Worn In</b><span>Why the pieces you wear out say the most about you.</span></span></a>
+  </nav>
+
+  <footer class="foot">
+    <div class="marker">\ end of the piece \</div>
+    <div class="meta">
+      <span>SNAFU · <em>News</em></span>
+      <span>Los Angeles</span>
+      <span>Since 2026</span>
+      <span><a href="/privacy/">Privacy</a></span>
+      <span><a href="mailto:nate@snafu.quest">nate@snafu.quest</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var b = document.getElementById('share');
+      if (!b) return;
+      b.addEventListener('click', function () {
+        var url = document.querySelector('link[rel=canonical]').href, title = document.title.replace(/ \| SNAFU$/, '');
+        if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+        navigator.clipboard.writeText(url).then(function () {
+          b.textContent = 'LINK COPIED'; setTimeout(function () { b.textContent = 'SHARE'; }, 1800);
+        }, function () { window.prompt('Copy this link', url); });
+      });
+    })();
+  </script>
+
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

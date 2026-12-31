@@ -111,7 +111,7 @@
   .arrive {
     position: relative;
     z-index: 2;
-    min-height: 58svh;
+    min-height: 33svh;
     display: grid;
     grid-template-rows: auto 1fr auto;
     padding: clamp(20px, 3vw, 32px);
@@ -346,7 +346,7 @@
   <meta property="og:title" content="SNAFU. — Gallery">
   <meta property="og:description" content="SNAFU Gallery — looks, finds and moments, newest first.">
   <meta property="og:url" content="https://www.snafu.quest/gallery/">
-  <meta property="og:image" content="https://www.snafu.quest/assets/icon-512.png">
+  <meta property="og:image" content="https://www.snafu.quest/assets/og/gallery.png">
   <meta name="twitter:card" content="summary_large_image">
   <!-- seo:end -->
 </head>
@@ -429,10 +429,12 @@
         var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || '');
         return m ? (+m[3]) + ' ' + MONTHS[+m[2] - 1] + ' ' + m[1] : '';
       }
+      // The grid uses small copies (assets/looks/t/). The full photo loads when a post is opened.
+      function small(src) { return src.replace(/^\/assets\/looks\/(IMG_\d+)\.jpg$/, '/assets/looks/t/$1.webp'); }
       function tileHtml(p, i) {
         var ph = p.photos[0];
         return '<button type="button" class="tile" data-i="' + i + '" aria-label="' + esc(p.title || p.caption || 'Open post') + '">' +
-          '<img src="' + esc(ph.src) + '" width="' + (ph.w || 3) + '" height="' + (ph.h || 4) + '" alt="" loading="' + (i < 9 ? 'eager' : 'lazy') + '" decoding="async">' +
+          '<img src="' + esc(small(ph.src)) + '" onerror="this.onerror=null;this.src=\'' + esc(ph.src) + '\'" width="' + (ph.w || 3) + '" height="' + (ph.h || 4) + '" alt="" loading="' + (i < 9 ? 'eager' : 'lazy') + '" decoding="async">' +
           (p.photos.length > 1 ? '<span class="multi" aria-hidden="true"></span>' : '') + '</button>';
       }
       var viewer = document.getElementById('viewer');

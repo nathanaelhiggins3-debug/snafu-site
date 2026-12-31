@@ -76,6 +76,7 @@
       .snafu-menu-scrim { position: fixed; inset: 52px 0 0; z-index: 98; background: rgba(2,4,5,.55); display: none; }
       .snafu-menu-scrim.open { display: block; }
       body.has-snafu-topnav { padding-top: 52px; }
+      body { font-variant-ligatures: none; } /* the pixel font's joined fi / fl are hard to read */
       body.snafu-menu-open { overflow: hidden; }
       /* The menu replaces the old in-scene "Back to the clearing" buttons. */
       .path-back[href="/"] { display: none !important; }

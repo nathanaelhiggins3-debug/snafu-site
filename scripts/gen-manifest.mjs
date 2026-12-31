@@ -55,7 +55,7 @@ function titleOf(html) {
   const m = /<title>([^<]*)<\/title>/i.exec(html);
   if (!m) return null;
   // strip the "SNAFU. — " / "SNAFU — " house prefix
-  return m[1].trim().replace(/^SNAFU\.?\s*[—\-–]\s*/i, '').trim();
+  return m[1].trim().replace(/^SNAFU\.?\s*[—\-–]\s*|\s*\|\s*SNAFU$/gi, '').trim();
 }
 
 // URL path for the page's folder: /news/editorial/worn-in/

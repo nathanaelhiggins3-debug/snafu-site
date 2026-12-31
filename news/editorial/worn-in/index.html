@@ -15,6 +15,7 @@
   <!-- Manifest: presence of snafu:published lists this piece in content-manifest.json (drives the NEW badge). -->
   <meta name="snafu:published" content="2026-07-21" />
   <meta name="snafu:image" content="/assets/covers/worn-in.png" />
+  <meta name="snafu:share-image" content="/assets/og/worn-in.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -92,7 +93,7 @@
     align-items: center;
     gap: 16px;
     padding: 14px clamp(16px, 4vw, 32px);
-    background: rgba(12,20,18,.85);
+    background: rgba(12,20,18,.97);
     border-bottom: var(--px) solid var(--moss);
     font-family: var(--display);
     font-size: 9px;
@@ -131,16 +132,7 @@
     line-height: 1.05;
     color: var(--wheat);
     letter-spacing: .04em;
-    text-shadow:
-      calc(var(--px)*-1) 0 0 var(--ink), var(--px) 0 0 var(--ink),
-      0 calc(var(--px)*-1) 0 var(--ink), 0 var(--px) 0 var(--ink),
-      calc(var(--px)*-1) calc(var(--px)*-1) 0 var(--ink),
-      var(--px) calc(var(--px)*-1) 0 var(--ink),
-      calc(var(--px)*-1) var(--px) 0 var(--ink),
-      var(--px) var(--px) 0 var(--ink),
-      calc(var(--px)*2) calc(var(--px)*2) 0 var(--red),
-      calc(var(--px)*3) calc(var(--px)*3) 0 var(--ink),
-      calc(var(--px)*5) calc(var(--px)*7) 0 rgba(2,2,0,.55);
+    text-shadow: 3px 3px 0 var(--red);
   }
 
   .hero .byline {
@@ -253,6 +245,21 @@
   .foot a { color: var(--gold); text-decoration: none; }
   .foot a:hover { color: var(--cream); }
 
+  /* ---------- VOTE / SAVE / SHARE ---------- */
+  .act { position: relative; z-index: 2; max-width: 660px; margin: 24px auto 0; padding: 0 clamp(20px, 5vw, 32px); }
+  .act-in { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 10px; background: rgba(12,20,18,.92); border: var(--px) solid var(--cream); }
+  .act-in p { width: 100%; padding: 6px 10px 2px; font-family: var(--ui); font-size: 18px; }
+  .act .snafu-star, .act .share { gap: 9px; min-height: 46px; padding: 0 10px; font-family: var(--ui); font-size: 18px; font-weight: 600; line-height: 1; color: var(--cream); }
+  .act .share { width: 100%; margin-top: 6px; cursor: pointer; background: none; border: 2px solid #5b6a60; border-radius: 0; padding: 0 14px; }
+  .act .share:hover, .act .share:focus-visible { border-color: var(--gold); }
+  .next { position: relative; z-index: 2; max-width: 660px; margin: 16px auto 36px; padding: 0 clamp(20px, 5vw, 32px); }
+  .next a { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: center; padding: 10px; color: var(--cream); text-decoration: none; background: rgba(12,20,18,.92); border: 2px solid #5b6a60; font-family: var(--ui); }
+  .next a:hover, .next a:focus-visible { border-color: var(--gold); }
+  .next img { width: 92px; height: 115px; object-fit: cover; image-rendering: pixelated; display: block; }
+  .next small { display: block; font-size: 15px; color: var(--gold); }
+  .next b { display: block; margin: 3px 0; font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .next span span { display: block; font-size: 16px; line-height: 1.35; color: var(--wheat); }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
@@ -265,11 +272,11 @@
   <meta property="og:title" content="SNAFU. — Worn In">
   <meta property="og:description" content="On individuality: why the pieces you wear until they stain, fray and fade say more about you than anything you buy to fit in. An editorial by Nathanael Higgins.">
   <meta property="og:url" content="https://www.snafu.quest/news/editorial/worn-in/">
-  <meta property="og:image" content="https://www.snafu.quest/assets/covers/worn-in.png">
+  <meta property="og:image" content="https://www.snafu.quest/assets/og/worn-in.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="article:published_time" content="2026-07-21">
   <meta name="author" content="Nathanael Higgins">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Worn In", "description": "On individuality: why the pieces you wear until they stain, fray and fade say more about you than anything you buy to fit in. An editorial by Nathanael Higgins.", "image": ["https://www.snafu.quest/assets/covers/worn-in.png"], "datePublished": "2026-07-21", "dateModified": "2026-07-21", "author": {"@type": "Person", "name": "Nathanael Higgins", "url": "https://www.snafu.quest/about/"}, "publisher": {"@type": "Organization", "name": "SNAFU", "logo": {"@type": "ImageObject", "url": "https://www.snafu.quest/assets/icon-512.png"}}, "mainEntityOfPage": "https://www.snafu.quest/news/editorial/worn-in/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Worn In", "description": "On individuality: why the pieces you wear until they stain, fray and fade say more about you than anything you buy to fit in. An editorial by Nathanael Higgins.", "image": ["https://www.snafu.quest/assets/og/worn-in.png"], "datePublished": "2026-07-21", "dateModified": "2026-07-21", "author": {"@type": "Person", "name": "Nathanael Higgins", "url": "https://www.snafu.quest/about/"}, "publisher": {"@type": "Organization", "name": "SNAFU", "logo": {"@type": "ImageObject", "url": "https://www.snafu.quest/assets/icon-512.png"}}, "mainEntityOfPage": "https://www.snafu.quest/news/editorial/worn-in/"}</script>
   <!-- seo:end -->
 </head>
 <body>
@@ -277,19 +284,14 @@
   <div class="scene" aria-hidden="true"></div>
 
   <nav class="strip" aria-label="Nav">
-    <a class="back" href="/news/editorial/">Back to Editorial</a>
+    <a class="back" href="/news/">All news</a>
     <span class="desk">SNAFU · Editorial</span>
   </nav>
 
   <header class="hero">
     <div class="eyebrow">Editorial <span class="dot">·</span> 21 Jul 2026</div>
     <h1>Worn In</h1>
-    <div class="byline">by <em>Nathanael Higgins</em>
-      <button class="snafu-star" data-star-type="article"
-              data-star-ref="/news/editorial/worn-in/" data-star-title="Worn In"
-              data-star-image="/assets/covers/worn-in.png"
-              data-star-section="editorial"></button>
-    </div>
+    <div class="byline">by <em>Nathanael Higgins</em></div>
   </header>
 
   <figure class="cover" role="img" aria-label="Worn In cover art"></figure>
@@ -318,6 +320,21 @@
     </article>
   </main>
 
+  <aside class="act" aria-label="Vote, save or share">
+    <div class="act-in">
+      <p>What did you think?</p>
+      <div class="snafu-vote" data-vote-ref="/news/editorial/worn-in/"></div>
+      <button class="snafu-star" data-star-type="article" data-star-ref="/news/editorial/worn-in/" data-star-title="Worn In"
+              data-star-image="/assets/covers/worn-in.png" data-star-section="editorial" data-star-label="SAVE"></button>
+      <button class="share" type="button" id="share">SHARE</button>
+    </div>
+  </aside>
+
+  <nav class="next" aria-label="Read next">
+    <a href="/news/editorial/milked-like-cows/"><img src="/assets/covers/milked-like-cows.png" alt="" loading="lazy" width="92" height="115">
+      <span><small>READ NEXT</small><b>Milked Like Cows</b><span>What the bosses of Gucci said about their best customers.</span></span></a>
+  </nav>
+
   <footer class="foot">
     <div class="marker">\ end of the piece \</div>
     <div class="meta">
@@ -329,6 +346,19 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      var b = document.getElementById('share');
+      if (!b) return;
+      b.addEventListener('click', function () {
+        var url = document.querySelector('link[rel=canonical]').href, title = document.title.replace(/^SNAFU\. — /, '');
+        if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+        navigator.clipboard.writeText(url).then(function () {
+          b.textContent = 'LINK COPIED'; setTimeout(function () { b.textContent = 'SHARE'; }, 1800);
+        }, function () { window.prompt('Copy this link', url); });
+      });
+    })();
+  </script>
   <script src="/js/account-layer.js" defer></script>
   <script src="/js/site.js" defer></script>
 </body>

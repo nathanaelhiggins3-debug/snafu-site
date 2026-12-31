@@ -109,7 +109,11 @@
     if (btn.__snafuStar) return;
     btn.__snafuStar = true;
     btn.type = btn.type || 'button';
-    if (!btn.innerHTML.trim()) btn.innerHTML = STAR_SVG;
+    if (!btn.innerHTML.trim()) {
+      var word = btn.getAttribute('data-star-label'); // optional word beside the star
+      btn.innerHTML = STAR_SVG + (word ? '<span aria-hidden="true"></span>' : '');
+      if (word) btn.querySelector('span').textContent = word;
+    }
     setStarred(btn, false);
     btn.addEventListener('click', onClick);
     known.push(btn);

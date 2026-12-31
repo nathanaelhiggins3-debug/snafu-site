@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>SNAFU. — News</title>
+  <meta name="description" content="Fashion news and long reads from SNAFU, Los Angeles." />
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -8,286 +12,88 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="SNAFU">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>SNAFU. — Dispatches</title>
-  <meta name="description" content="Dispatches — weekly reports from SNAFU." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/news-feed.css">
+  <style>:root { --scene: url('/assets/path.png'); }</style>
 
   <script defer src="https://analytics.snafu.quest/script.js" data-website-id="664fa64b-2817-4e3f-9304-bb448b8d09cd"></script>
-
-  <style>
-  :root {
-    --cream:  #f2e4c4;
-    --paper:  #efe0b8;
-    --ink:    #0c1412;
-    --gold:   #e3aa4d;
-    --wheat:  #e8d29a;
-    --wood:   #624225;
-    --moss:   #3f4726;
-    --floor:  #151f19;
-    --rose:   #814951;
-    --red:    #b8352b;
-    --px: 3px;
-    --display: 'Press Start 2P', monospace;
-    --body: 'Pixelify Sans', monospace;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: var(--body);
-    color: var(--cream);
-    background: var(--floor);
-    -webkit-font-smoothing: none;
-    font-smooth: never;
-  }
-
-  /* ---------- SCENE (fixed forest path) ---------- */
-  .scene {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    background: var(--floor);
-  }
-  .scene img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    image-rendering: pixelated;
-    display: block;
-  }
-  .scene::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(12,20,18,.35);
-    pointer-events: none;
-  }
-
-  /* deeper darken as you scroll */
-  .veil {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(180deg,
-      transparent 0%,
-      transparent 45%,
-      rgba(12,20,18,.55) 80%,
-      rgba(12,20,18,.9) 100%);
-    pointer-events: none;
-  }
-
-  /* ---------- ARRIVAL ---------- */
-  .arrive {
-    position: relative;
-    z-index: 2;
-    min-height: 58svh;
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    padding: clamp(20px, 3vw, 32px);
-  }
-
-  .path-back {
-    justify-self: start;
-    font-family: var(--display);
-    font-size: clamp(10px, 1vw, 12px);
-    letter-spacing: .18em;
-    color: var(--cream);
-    text-decoration: none;
-    padding: calc(var(--px)*2) calc(var(--px)*3);
-    background: rgba(12,20,18,.6);
-    border: var(--px) solid var(--cream);
-    box-shadow: var(--px) var(--px) 0 rgba(2,2,0,.7);
-  }
-  .path-back::before { content: '\25C2  '; color: var(--rose); }
-  .path-back:hover { background: var(--cream); color: var(--ink); }
-
-  /* the title floats in the clearing air, 16-bit game-style */
-  .title {
-    align-self: center;
-    justify-self: center;
-    text-align: center;
-    padding: 0 20px;
-  }
-  .title h1 {
-    font-family: var(--display);
-    font-size: clamp(30px, 6.5vw, 88px);
-    line-height: 1;
-    letter-spacing: .04em;
-    color: var(--wheat);
-    text-shadow:
-      /* hard black 1px outline all sides */
-      calc(var(--px)*-1) 0 0 var(--ink), var(--px) 0 0 var(--ink),
-      0 calc(var(--px)*-1) 0 var(--ink), 0 var(--px) 0 var(--ink),
-      calc(var(--px)*-1) calc(var(--px)*-1) 0 var(--ink),
-      var(--px) calc(var(--px)*-1) 0 var(--ink),
-      calc(var(--px)*-1) var(--px) 0 var(--ink),
-      var(--px) var(--px) 0 var(--ink),
-      /* red offset */
-      calc(var(--px)*2) calc(var(--px)*2) 0 var(--red),
-      calc(var(--px)*3) calc(var(--px)*3) 0 var(--ink),
-      /* deep drop */
-      calc(var(--px)*5) calc(var(--px)*7) 0 rgba(2,2,0,.55);
-    animation: drop .6s steps(4) both;
-  }
-  .title .lede {
-    display: block;
-    margin-top: calc(var(--px)*6);
-    font-family: var(--body);
-    font-size: clamp(13px, 1.4vw, 17px);
-    color: var(--wheat);
-    letter-spacing: .12em;
-    text-shadow:
-      calc(var(--px)*-1) 0 0 var(--ink), var(--px) 0 0 var(--ink),
-      0 calc(var(--px)*-1) 0 var(--ink), 0 var(--px) 0 var(--ink),
-      var(--px) var(--px) 0 rgba(2,2,0,.7);
-  }
-
-  @keyframes drop {
-    from { transform: translateY(calc(var(--px)*-6)); opacity: 0; }
-    to   { transform: none; opacity: 1; }
-  }
-
-  .cue {
-    justify-self: center;
-    align-self: end;
-    font-family: var(--display);
-    font-size: clamp(9px, 1vw, 11px);
-    letter-spacing: .2em;
-    color: var(--cream);
-    text-shadow: var(--px) var(--px) 0 var(--ink);
-    animation: blink 1.2s steps(1, end) infinite;
-    padding-bottom: 12px;
-  }
-  .cue::after { content: '  \25BE'; color: var(--gold); }
-  @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:.2} }
-
-  /* ---------- LATEST (flat list: one tap to any piece) ---------- */
-  .latest {
-    position: relative;
-    z-index: 2;
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 4vh 16px 8vh;
-  }
-  .latest-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
-  .latest-head h2 { font-family: var(--display); font-size: 14px; letter-spacing: .06em; color: var(--cream); text-shadow: var(--px) var(--px) 0 var(--ink); }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-  .tags a {
-    font-family: var(--display); font-size: 9px; letter-spacing: .1em;
-    color: var(--cream); text-decoration: none; padding: 8px 10px;
-    background: rgba(12,20,18,.75); border: 2px solid rgba(242,228,196,.6);
-  }
-  .tags a:hover, .tags a:active { background: var(--cream); color: var(--ink); }
-  .pieces { display: flex; flex-direction: column; gap: 14px; }
-  .piece {
-    display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center;
-    padding: 10px; text-decoration: none; color: var(--ink);
-    background: var(--paper); border: var(--px) solid var(--ink);
-    box-shadow: calc(var(--px)*2) calc(var(--px)*2) 0 rgba(2,2,0,.6);
-  }
-  .piece img { width: 96px; height: 120px; object-fit: cover; display: block; background: var(--ink); image-rendering: pixelated; }
-  .piece .ph { width: 96px; height: 120px; display: grid; place-items: center; background: var(--ink); color: var(--gold); font-family: var(--display); font-size: 18px; }
-  .piece .tag { font-family: var(--display); font-size: 8px; letter-spacing: .12em; color: var(--rose); }
-  .piece h3 { margin: 6px 0; font-family: var(--display); font-size: 13px; line-height: 1.4; }
-  .piece p { font-family: var(--body); font-size: 14px; line-height: 1.4; }
-  .piece:hover, .piece:active { background: var(--cream); }
-
-  /* ---------- END OF PATH ---------- */
-  .end {
-    position: relative;
-    z-index: 2;
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 8vh 20px 6vh;
-    text-align: center;
-    color: var(--cream);
-  }
-  .end .marker {
-    font-family: var(--display);
-    font-size: 10px;
-    letter-spacing: .3em;
-    color: var(--gold);
-    margin-bottom: 14px;
-    text-shadow: var(--px) var(--px) 0 var(--ink);
-  }
-  .end .colophon {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 22px;
-    font-family: var(--display);
-    font-size: 9px;
-    letter-spacing: .18em;
-    opacity: .85;
-    text-shadow: var(--px) var(--px) 0 var(--ink);
-  }
-  .end em { color: var(--gold); font-style: normal; }
-  .end a { color: var(--gold); text-decoration: none; }
-  .end a:hover { color: var(--cream); }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .cue, .title h1 { animation: none; }
-  }
-  </style>
 <script src="/js/pixels.js"></script>
   <!-- seo:start -->
   <link rel="canonical" href="https://www.snafu.quest/news/">
   <meta property="og:site_name" content="SNAFU">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SNAFU. — Dispatches">
-  <meta property="og:description" content="Dispatches — weekly reports from SNAFU.">
+  <meta property="og:title" content="SNAFU. — News">
+  <meta property="og:description" content="Fashion news and long reads from SNAFU, Los Angeles.">
   <meta property="og:url" content="https://www.snafu.quest/news/">
-  <meta property="og:image" content="https://www.snafu.quest/assets/icon-512.png">
+  <meta property="og:image" content="https://www.snafu.quest/assets/og/news.png">
   <meta name="twitter:card" content="summary_large_image">
   <!-- seo:end -->
 </head>
 <body>
 
-  <!-- fixed scene -->
-  <div class="scene" aria-hidden="true">
-    <img src="../assets/path.png" alt="" />
-  </div>
-  <div class="veil" aria-hidden="true"></div>
+  <div class="scene" aria-hidden="true"></div>
 
-  <!-- arrival: big Dispatches over the path -->
-  <section class="arrive">
-    <a class="path-back" href="/">Back to the clearing</a>
-    <div class="title">
-      <h1>Dispatches</h1>
-      <span class="lede">Written by hand, not aggregated by machine.</span>
-    </div>
-    <span class="cue">Read on</span>
-  </section>
-
-  <!-- latest: every published piece, newest first. To publish, add an <a class="piece"> at the top. -->
-  <section class="latest" id="desks" aria-label="Latest dispatches">
-    <div class="latest-head"><h2>Latest</h2></div>
-    <nav class="tags" aria-label="Desks">
-      <a href="/news/editorial/">Editorial</a>
+  <main class="nf">
+    <header class="nf-head"><h1>Dispatches</h1></header>
+    <nav class="nf-chips" aria-label="Show">
+      <button type="button" data-show="all" aria-pressed="true">All</button>
+      <button type="button" data-show="news" aria-pressed="false">News</button>
+      <button type="button" data-show="editorial" aria-pressed="false">Editorial</button>
       <a href="/news/field-notes/">Field Notes</a>
-      <a href="/news/interview/">Interview</a>
     </nav>
-    <div class="pieces">
-      <a class="piece" href="/news/editorial/worn-in/">
-        <img src="/assets/covers/worn-in.png" alt="" loading="lazy">
-        <div><span class="tag">EDITORIAL · 21 JUL 2026</span><h3>Worn In</h3><p>The center of gravity in resale is moving from mass drops toward single-copy pieces.</p></div>
-      </a>
-      <a class="piece" href="/news/field-notes/">
-        <span class="ph" aria-hidden="true">?</span>
-        <div><span class="tag">FIELD NOTES · DISCUSSION</span><h3>Field Notes</h3><p>The discussion desk. Threads, takes and replies from readers.</p></div>
+
+    <!-- ============================================================
+         THE FEED, newest first. To publish: copy one <article class="nf-card">,
+         paste it at the top, and change the desk, link, tag, headline, line and cover.
+         data-desk is "news" or "editorial". Covers are 4:5 (1080 x 1350), the same file
+         as the Instagram post. The first card keeps fetchpriority="high"; the rest use loading="lazy".
+         ============================================================ -->
+    <div class="nf-list" id="feed">
+
+      <article class="nf-card" data-desk="news">
+        <a class="nf-cover" href="/news/editorial/milked-like-cows/">
+          <img src="/assets/covers/milked-like-cows.png" alt="" width="1080" height="1350" fetchpriority="high" decoding="async">
+          <div class="nf-words">
+            <span class="nf-tag">NEWS · 31 DEC 2026 · 8 MIN</span>
+            <h2>Milked Like Cows</h2>
+            <p>What the bosses of Gucci said about their best customers.</p>
+            <b>Read it</b>
+          </div>
+        </a>
+        <div class="nf-act">
+          <div class="snafu-vote" data-vote-ref="/news/editorial/milked-like-cows/"></div>
+          <div class="nf-save"><button class="snafu-star" data-star-type="article" data-star-ref="/news/editorial/milked-like-cows/"
+            data-star-title="Milked Like Cows" data-star-image="/assets/covers/milked-like-cows.png" data-star-section="editorial" data-star-label="SAVE"></button></div>
+        </div>
+      </article>
+
+      <article class="nf-card" data-desk="editorial">
+        <a class="nf-cover" href="/news/editorial/worn-in/">
+          <img src="/assets/covers/worn-in.png" alt="" width="1080" height="1350" loading="lazy" decoding="async">
+          <div class="nf-words">
+            <span class="nf-tag">EDITORIAL · 21 JUL 2026 · 2 MIN</span>
+            <h2>Worn In</h2>
+            <p>Why the pieces you wear out say the most about you.</p>
+            <b>Read it</b>
+          </div>
+        </a>
+        <div class="nf-act">
+          <div class="snafu-vote" data-vote-ref="/news/editorial/worn-in/"></div>
+          <div class="nf-save"><button class="snafu-star" data-star-type="article" data-star-ref="/news/editorial/worn-in/"
+            data-star-title="Worn In" data-star-image="/assets/covers/worn-in.png" data-star-section="editorial" data-star-label="SAVE"></button></div>
+        </div>
+      </article>
+
+      <a class="nf-talk" href="/news/field-notes/">
+        <strong>Got something to say?</strong>
+        <span>Field Notes is where readers talk. Start a thread or answer one.</span>
       </a>
     </div>
-  </section>
+  </main>
 
-  <!-- end -->
   <footer class="end">
     <div class="marker">\ end of the path \</div>
     <div class="colophon">
@@ -298,6 +104,20 @@
       <span><a href="mailto:nate@snafu.quest">nate@snafu.quest</a></span>
     </div>
   </footer>
+
+  <script>
+    // Filters. /news/#news and /news/#editorial open with that filter already on.
+    (function () {
+      var chips = document.querySelectorAll('.nf-chips [data-show]');
+      function show(desk) {
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.show === desk ? 'true' : 'false'); });
+        document.querySelectorAll('.nf-card').forEach(function (c) { c.hidden = desk !== 'all' && c.dataset.desk !== desk; });
+      }
+      chips.forEach(function (c) { c.addEventListener('click', function () { show(c.dataset.show); }); });
+      var h = location.hash.slice(1);
+      if (h === 'news' || h === 'editorial') show(h);
+    })();
+  </script>
   <script src="/js/site.js" defer></script>
 </body>
 </html>
