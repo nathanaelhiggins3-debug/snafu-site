@@ -71,7 +71,7 @@
       .snafu-menu li a[aria-current="page"] b::before { content: '\\25B8 '; color: #b8352b; }
       .snafu-menu li a:active, .snafu-menu li a:hover { background: #f2e4c4; color: #0c1412; }
       .snafu-menu li a:hover span { color: #b8352b; }
-      .snafu-menu .minor { display: flex; justify-content: center; gap: 22px; max-width: 560px; margin: 16px auto 0; }
+      .snafu-menu .minor { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; max-width: 560px; margin: 16px auto 0; padding: 0 16px; }
       .snafu-menu .minor a { font-family: 'Press Start 2P', monospace; font-size: 9px; letter-spacing: .12em; color: rgba(242,228,196,.75); text-decoration: none; padding: 8px 2px; }
       .snafu-menu-scrim { position: fixed; inset: 52px 0 0; z-index: 98; background: rgba(2,4,5,.55); display: none; }
       .snafu-menu-scrim.open { display: block; }
@@ -149,6 +149,20 @@
         border-color: #f2e4c4; text-decoration: none; }
       .snafu-follow .msg { min-height: 1.4em; margin: 10px 0 0; font-size: 14px; }
       .snafu-follow .hp { position: absolute; left: -9999px; }
+
+      /* The pixel font has no space between its own lines, so anything that can wrap needs some. */
+      .colophon .row1, .sign, .ig-link, .top a.back, .top h1, .top .pack, .actions button, .actions a, .toast, .row .sub { line-height: 1.55; }
+      /* Footers on the reading pages: big enough to read and tap. */
+      .foot .meta, .end .colophon { font-size: 10px; line-height: 1.6; align-items: center; gap: 2px 22px; }
+      .foot .meta a, .end .colophon a { padding: 8px 2px; }
+      .colophon a { display: inline-block; padding: 5px 0; }
+      .strip a { padding: 14px 10px 14px 0; margin: -14px 0; }
+      @media (max-width: 600px) {
+        .colophon .row1, .sign { font-size: 9px; letter-spacing: .08em; }
+        .top a.back, .top h1, .top .pack { letter-spacing: .04em; white-space: nowrap; }
+        .top a.back { font-size: 9px; }
+        .actions button, .actions a { padding-left: 8px; padding-right: 8px; letter-spacing: .06em; }
+      }
 
       /* New here? — home, first visit only */
       .snafu-welcome { position: relative; z-index: 2; max-width: 820px; margin: 0 auto; padding: 6vh 16px 0; }
