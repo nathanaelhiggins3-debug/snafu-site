@@ -214,7 +214,7 @@
   if (!document.querySelector('.snafu-follow') && !/^\/(desk|admin|looks-desk)\b/.test(location.pathname)) {
     var foot = document.querySelector('body > footer:last-of-type') || document.querySelector('footer') || document.querySelector('[role=contentinfo]');
     var f = document.createElement('section');
-    f.className = 'snafu-follow';
+    f.className = 'snafu-follow'; f.id = 'first-look';
     f.setAttribute('aria-label', 'Follow SNAFU');
     f.innerHTML = '<h2>GET FIRST LOOK</h2>' +
       '<p>New pieces, stories and drops land as they are found. Be the first to know.</p>' +

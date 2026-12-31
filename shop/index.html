@@ -278,6 +278,30 @@ a { color: inherit; }
   text-transform: uppercase;
 }
 
+.shop-status a { color: inherit; text-underline-offset: 4px; }
+
+/* ── AVAILABLE SOON: no price, no link, plain card behind each piece ── */
+.soon {
+  position: relative; z-index: 2; background: var(--ink);
+  border-top: var(--px) solid var(--cream);
+  padding: clamp(40px, 5vw, 72px) 0 clamp(40px, 5vw, 72px);
+  scroll-margin-top: 50px;
+}
+.soon-head { max-width: 720px; margin: 0 auto; padding: 0 20px; text-align: center; }
+.soon-head h2 { font-weight: 400; margin-bottom: 14px; }
+.soon-head p { margin-bottom: 0; }
+.soon-head a { color: var(--gold); text-underline-offset: 4px; }
+.card--soon { position: relative; }
+.card--soon:hover { transform: none; }
+.card--soon .thumb { position: relative; }
+.card--soon .price { font-size: 9px; line-height: 1.6; letter-spacing: .04em; color: var(--wheat); }
+.turn {
+  position: absolute; right: 8px; bottom: 8px; min-height: 40px; padding: 0 11px;
+  font-family: var(--display); font-size: 9px; letter-spacing: .06em; color: var(--cream);
+  background: rgba(12,20,18,.88); border: 2px solid var(--cream); border-radius: 0; cursor: pointer;
+}
+.turn:hover { background: var(--cream); color: var(--ink); }
+
 .pack {
   position: fixed; right: 16px; bottom: 16px; z-index: 20;
   background: var(--ink); border: var(--px) solid var(--cream);
@@ -375,6 +399,14 @@ a { color: inherit; }
   <div class="grid" id="grid"></div>
 </section>
 
+<section class="soon" id="soon" aria-labelledby="soonTitle" hidden>
+  <div class="soon-head">
+    <h2 class="curation-eyebrow" id="soonTitle">Available soon</h2>
+    <p class="curation-body">No prices yet. <a href="#first-look">Leave your email</a> and you will hear first.</p>
+  </div>
+  <div class="grid" id="soonGrid"></div>
+</section>
+
 <a class="pack empty-pack" id="pack" data-cart-badge href="/cart/">
   <span>BAG</span>
   <span class="count" id="packCount" data-cart-count>0</span>
@@ -388,6 +420,7 @@ a { color: inherit; }
 </footer>
 
 <script src="../js/shop-data.js"></script>
+<script src="../js/shop-soon.js"></script>
 <script src="../js/cart.js"></script>
 <script>
 const state = { gender: 'all', cat: 'all' };
@@ -462,7 +495,10 @@ window.addEventListener('snafu:shop-updated', render);
   if (!el) return;
   const M = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
   const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(last || '');
-  el.textContent = live + (live === 1 ? ' PIECE' : ' PIECES') + ' LIVE' + (d ? ' · LAST ADDED ' + (+d[3]) + ' ' + M[+d[2]-1] : '') + ' · NEW PIECES AS THEY ARE FOUND';
+  el.textContent = live + (live === 1 ? ' PIECE' : ' PIECES') + ' LIVE' + (d ? ' · LAST ADDED ' + (+d[3]) + ' ' + M[+d[2]-1] : '') + ' · ';
+  const soon = (window.SNAFU_SOON || []).length;
+  if (soon) { const a = document.createElement('a'); a.href = '#soon'; a.textContent = soon + ' AVAILABLE SOON'; el.append(a); }
+  else el.append('NEW PIECES AS THEY ARE FOUND');
   el.hidden = false;
 })();
 </script>
