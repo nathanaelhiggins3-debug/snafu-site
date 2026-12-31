@@ -77,7 +77,7 @@
   .arrive {
     position: relative;
     z-index: 2;
-    min-height: 58svh;
+    min-height: 33svh;
     display: grid;
     grid-template-rows: auto 1fr auto;
     padding: clamp(20px, 3vw, 32px);
@@ -116,7 +116,7 @@
   .title h1 {
     font-family: var(--display);
     font-size: clamp(28px, 6vw, 84px);
-    line-height: 1;
+    line-height: 1.3;
     letter-spacing: .04em;
     color: var(--wheat);
     text-shadow:
@@ -208,7 +208,7 @@
   <meta property="og:title" content="SNAFU. — Field Notes">
   <meta property="og:description" content="Field Notes — the SNAFU discussion desk. Take a side on this week&#x27;s take, or start a thread.">
   <meta property="og:url" content="https://www.snafu.quest/news/field-notes/">
-  <meta property="og:image" content="https://www.snafu.quest/assets/icon-512.png">
+  <meta property="og:image" content="https://www.snafu.quest/assets/og/field-notes.png">
   <meta name="twitter:card" content="summary_large_image">
   <!-- seo:end -->
 </head>
@@ -434,10 +434,11 @@
     F.wireVotes(listEl, 'Sign up to vote');
 
     F.getThreads(SECTION).then(function (res) {
-      var threads = (res && res.threads) || [];
+      // Thread 1 was a test post. Delete it in /admin/ and this line can go.
+      var threads = ((res && res.threads) || []).filter(function (t) { return t.id !== 1; });
       if (!threads.length) {
         listEl.innerHTML = '<p class="fm-note">Nothing on the floor yet. ' +
-          'Start the first thread.</p>';
+          'Start the first one. What did you wear out this year?</p>';
         return;
       }
       // pinned first, then most recently active — sorted here too so the

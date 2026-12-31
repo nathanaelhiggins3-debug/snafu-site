@@ -23,3 +23,5 @@ index-old.html
 # Local Netlify folder
 .netlify
 AGENTS.md
+
+__pycache__/

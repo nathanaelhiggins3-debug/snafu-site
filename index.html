@@ -331,7 +331,7 @@ body {
   <meta property="og:title" content="SNAFU">
   <meta property="og:description" content="SNAFU is a universe for culture, clothing and community. Stories, shows, a scrolling feed and a small hand-picked collection. Los Angeles.">
   <meta property="og:url" content="https://www.snafu.quest/">
-  <meta property="og:image" content="https://www.snafu.quest/assets/icon-512.png">
+  <meta property="og:image" content="https://www.snafu.quest/assets/og/home.png">
   <meta name="twitter:card" content="summary_large_image">
   <!-- seo:end -->
 </head>
@@ -370,7 +370,7 @@ body {
   <div class="latest-feed" id="latest-feed"></div>
   <div class="latest-more"><a href="https://instagram.com/snafusau" rel="noopener">@snafusau</a><a href="/gallery/">Open the feed</a></div>
   <div class="latest-rows">
-    <div class="latest-row"><a href="/news/editorial/worn-in/"><img src="/assets/covers/worn-in.png" alt="" loading="lazy"><span><small>READ · EDITORIAL</small><b>Worn In</b></span></a></div>
+    <div class="latest-row"><a href="/news/editorial/milked-like-cows/"><img src="/assets/covers/milked-like-cows.png" alt="" loading="lazy"><span><small>READ · NEWS</small><b>Milked Like Cows</b></span></a></div>
     <div class="latest-row" id="latest-shop" hidden></div>
   </div>
 </section>
@@ -436,7 +436,7 @@ body {
   function draw(posts) {
     posts = (posts || []).filter(function (p) { return p.photos && p.photos.length; }).slice(0, 3);
     feed.innerHTML = posts.map(function (p) {
-      return '<a href="/gallery/#' + esc(p.id) + '"><img src="' + esc(p.photos[0].src) + '" alt="' + esc(p.caption || p.title || 'Gallery post') + '" loading="lazy"></a>';
+      return '<a href="/gallery/#' + esc(p.id) + '"><img src="' + esc(p.photos[0].src.replace(/^\/assets\/looks\/(IMG_\d+)\.jpg$/, '/assets/looks/t/$1.webp')) + '" alt="' + esc(p.caption || p.title || 'Gallery post') + '" loading="lazy"></a>';
     }).join('');
   }
   fetch('/api/posts', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })

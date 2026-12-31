@@ -11,7 +11,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SNAFU. — Privacy</title>
-  <meta name="description" content="What SNAFU stores, and what we do with it. Short version: not much, and we don't sell it." />
+  <meta name="description" content="What SNAFU collects, who else sees it, and how to have it deleted." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -69,7 +69,9 @@
     text-shadow: var(--px) var(--px) 0 var(--red),
                  calc(var(--px)*2) calc(var(--px)*2) 0 rgba(2,2,0,.7);
   }
-  p { font-size: 17px; line-height: 1.65; margin: 0 0 16px; }
+  h2 { font-family: var(--display); font-size: 12px; font-weight: 400; line-height: 1.6; color: var(--gold); margin: 34px 0 10px; }
+  p { font-size: 18px; line-height: 1.6; margin: 0 0 14px; }
+  .dated { margin-top: 30px; font-size: 16px; color: var(--wheat); }
   .stamp {
     margin-top: clamp(30px,6vw,44px);
     padding-top: 16px;
@@ -83,9 +85,9 @@
   <meta property="og:site_name" content="SNAFU">
   <meta property="og:type" content="website">
   <meta property="og:title" content="SNAFU. — Privacy">
-  <meta property="og:description" content="What SNAFU stores, and what we do with it. Short version: not much, and we don&#x27;t sell it.">
+  <meta property="og:description" content="What SNAFU collects, who else sees it, and how to have it deleted.">
   <meta property="og:url" content="https://www.snafu.quest/privacy/">
-  <meta property="og:image" content="https://www.snafu.quest/assets/icon-512.png">
+  <meta property="og:image" content="https://www.snafu.quest/assets/og/home.png">
   <meta name="twitter:card" content="summary_large_image">
   <!-- seo:end -->
 </head>
@@ -94,16 +96,35 @@
   <div class="wrap">
     <a class="path-back" href="/">Back to SNAFU</a>
 
-    <p class="eyebrow">The short version</p>
+    <p class="eyebrow">In plain words</p>
     <h1>Privacy</h1>
 
-    <p>We store your account &mdash; your handle, email, and avatar &mdash; along with
-    what you star and what you post.</p>
+    <p>SNAFU is a small site run out of Los Angeles. This is everything it collects and who else gets to see it.</p>
+    <p>We don't sell your account details or your email. Ads are the one place your visit is shared, and that part is spelled out below.</p>
 
-    <p>We don't sell it. We don't hand it to anyone else to sell either.</p>
+    <h2>Your account</h2>
+    <p>If you sign up, we store your handle, email, password and avatar, plus what you star, how you vote, and what you post. Your handle, avatar and posts are public. Your email, your stars and which way you voted are not.</p>
 
-    <p>Want it gone? Email <a href="mailto:nate@snafu.quest">nate@snafu.quest</a> and
-    we'll delete your account.</p>
+    <h2>The first-look list</h2>
+    <p>If you leave your email for first look, we keep the email, the date and the page you signed up from. We only use it to tell you about new pieces, stories and drops.</p>
+
+    <h2>Buying something</h2>
+    <p>Stripe takes the payment. We never see your card number. We do get your name, email, phone and shipping address, because we need them to send your order.</p>
+
+    <h2>Counting visits</h2>
+    <p>We run Umami, a visit counter on our own server. It shows us which pages get read, roughly where visitors are, and what kind of device they use.</p>
+
+    <h2>Ads and the Meta Pixel</h2>
+    <p>Most pages load the Meta Pixel, a piece of code from the company that owns Instagram and Facebook. It uses cookies. It tells Meta which pages you open here and if you look at a piece, add it to your bag, start checkout, buy, or join the first-look list. Meta can match that to your Instagram or Facebook account, and we use it to show SNAFU ads and see if they work.</p>
+    <p>To limit it, go to the ad settings in Instagram or Facebook and turn off activity from other websites, or use a browser that blocks trackers. The site works the same without it. We don't respond to browser Do Not Track signals.</p>
+
+    <h2>Saved on your own phone</h2>
+    <p>Your bag, your high score and a few settings are saved in your browser. Clearing your browser data removes them. Our pixel letters load from Google Fonts, so Google sees a request from your device.</p>
+
+    <h2>Want it gone?</h2>
+    <p>Email <a href="mailto:nate@snafu.quest">nate@snafu.quest</a> to see what we have on you, fix it, or delete it. You can leave the first-look list the same way.</p>
+
+    <p class="dated">Last updated December 31, 2026. If this changes, the new version and its date go here.</p>
 
     <div class="stamp">SNAFU. &middot; Los Angeles</div>
   </div>

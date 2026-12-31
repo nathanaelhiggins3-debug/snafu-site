@@ -1,0 +1,80 @@
+/* ============================================================
+   SNAFU — News feed (used by /news/ and /news/editorial/)
+   One big cover per story, newest first. On a phone each card fills
+   the screen: cover, headline, one line, then votes and save.
+   ============================================================ */
+:root {
+  --cream: #f2e4c4; --ink: #0c1412; --gold: #e3aa4d; --wheat: #e8d29a;
+  --floor: #151f19; --rose: #814951; --red: #b8352b; --px: 3px;
+  --display: 'Press Start 2P', monospace;
+  --body: 'Pixelify Sans', monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--body); color: var(--cream); background: var(--ink); }
+
+.scene { position: fixed; inset: 0; z-index: 0; background: var(--scene) center / cover no-repeat, var(--floor); image-rendering: pixelated; }
+.scene::after { content: ''; position: absolute; inset: 0; background: rgba(8,13,12,.86); }
+
+.nf { position: relative; z-index: 2; max-width: 560px; margin: 0 auto; padding: 12px 12px 48px; }
+
+/* title and filters share the top, so the first story starts right away */
+.nf-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; margin-bottom: 10px; }
+.nf-head h1 { font-family: var(--display); font-size: 15px; font-weight: 400; line-height: 1.4; letter-spacing: .02em; color: var(--wheat); }
+.nf-head a { font-size: 16px; color: var(--gold); text-decoration: none; padding: 6px 0; }
+.nf-chips { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: none; }
+.nf-chips::-webkit-scrollbar { display: none; }
+.nf-chips button, .nf-chips a {
+  flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px; cursor: pointer;
+  font-family: var(--body); font-size: 17px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none;
+  color: var(--cream); background: rgba(12,20,18,.85); border: 2px solid #5b6a60; border-radius: 0;
+}
+.nf-chips [aria-pressed="true"], .nf-chips [aria-current="page"] { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 600; }
+.nf-chips :focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+
+.nf-list { display: grid; gap: 16px; }
+.nf-card { background: #101a17; border: var(--px) solid var(--cream); scroll-margin-top: 60px; }
+.nf-card[hidden] { display: none; }
+.nf-cover {
+  position: relative; display: block; overflow: hidden; color: var(--cream); text-decoration: none;
+  height: calc(100svh - 52px - 62px - 18px);          /* the screen, less the top bar and the vote row */
+  min-height: 420px; max-height: 760px;
+}
+/* the first card also leaves room for the title and filters, so its votes show without scrolling */
+.nf-card:first-child .nf-cover { height: calc(100svh - 52px - 62px - 122px); }
+.nf-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; image-rendering: pixelated; display: block; }
+.nf-cover:focus-visible { outline: 3px solid var(--gold); outline-offset: -6px; }
+.nf-words {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 96px 16px 16px;
+  background: linear-gradient(transparent, rgba(6,10,9,.9) 44%, #060a09);
+}
+.nf-tag { display: block; font-size: 16px; font-weight: 500; letter-spacing: .06em; color: var(--gold); }
+.nf-words h2 { margin: 8px 0 9px; font-family: var(--body); font-size: clamp(34px, 10.4vw, 46px); font-weight: 700; line-height: 1.04; }
+.nf-words p { font-size: 19px; line-height: 1.32; color: var(--wheat); }
+.nf-words b { display: inline-block; margin-top: 11px; font-size: 17px; font-weight: 600; color: var(--cream); border-bottom: 2px solid var(--gold); }
+.nf-act { display: flex; align-items: center; justify-content: space-between; min-height: 62px; padding: 0 8px; border-top: var(--px) solid var(--cream); }
+.nf-save { display: inline-flex; align-items: center; margin-left: auto; }
+.nf-save .snafu-star { gap: 9px; padding: 0 10px; min-height: 46px; line-height: 1; font-family: var(--body); font-size: 18px; font-weight: 600; }
+.nf-act .snafu-star .snafu-star__i { width: 24px; height: 24px; }
+
+.nf-talk { display: block; padding: 18px 16px; text-decoration: none; color: var(--cream); background: rgba(12,20,18,.92); border: 2px solid #5b6a60; }
+.nf-talk strong { display: block; margin-bottom: 5px; font-size: 21px; font-weight: 600; }
+.nf-talk span { font-size: 17px; line-height: 1.4; color: var(--wheat); }
+.nf-talk:hover, .nf-talk:focus-visible { border-color: var(--gold); }
+
+.end { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; padding: 32px 20px 40px; text-align: center; }
+.end .marker { font-family: var(--display); font-size: 10px; line-height: 1.6; color: var(--gold); margin-bottom: 14px; }
+.end .colophon { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; font-family: var(--display); font-size: 9px; line-height: 1.6; letter-spacing: .06em; opacity: .85; }
+.end em { color: var(--gold); font-style: normal; }
+.end a { color: var(--gold); text-decoration: none; }
+
+@media (hover: hover) { .nf-cover:hover h2 { color: var(--gold); } }
+@media (min-width: 900px) {
+  .nf { max-width: 1060px; padding: 26px 20px 60px; }
+  .nf-head h1 { font-size: 22px; }
+  .nf-list { grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .nf-cover, .nf-card:first-child .nf-cover { height: auto; max-height: none; aspect-ratio: 4 / 5; }
+  .nf-words h2 { font-size: 46px; }
+  .nf-talk { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

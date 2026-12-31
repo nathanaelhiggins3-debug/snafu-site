@@ -38,7 +38,7 @@
       '  border: 2px solid var(--cream, #f2e4c4); background: var(--ink, #0c1412); }',
       '.snafu-acct__handle { max-width: 12ch; overflow: hidden;',
       '  text-overflow: ellipsis; white-space: nowrap;',
-      '  font-family: var(--body, "Pixelify Sans", sans-serif);',
+      '  font-family: "Pixelify Sans", sans-serif;',
       '  font-size: 14px; letter-spacing: .02em; }',
       '@media (max-width: 420px) { .snafu-acct__handle { display: none; } }',
 
@@ -61,7 +61,7 @@
       '.snafu-panel__x:hover { color: var(--red, #b8352b); }',
       '.snafu-panel h2 { font-family: var(--display, "Press Start 2P", monospace);',
       '  font-size: 15px; line-height: 1.4; margin: 2px 0 4px; }',
-      '.snafu-panel__sub { font-family: var(--body, "Pixelify Sans", sans-serif);',
+      '.snafu-panel__sub { font-family: "Pixelify Sans", sans-serif;',
       '  font-size: 14px; color: var(--gold, #e3aa4d); margin: 0 0 16px;',
       '  letter-spacing: .04em; }',
 
@@ -71,7 +71,7 @@
       '  font-size: 8px; letter-spacing: .1em; color: var(--cream, #f2e4c4);',
       '  text-transform: uppercase; }',
       '.snafu-field input { width: 100%; min-height: 46px; padding: 10px 12px;',
-      '  font-family: var(--body, "Pixelify Sans", sans-serif); font-size: 16px;',
+      '  font-family: "Pixelify Sans", sans-serif; font-size: 16px;',
       '  color: var(--ink, #0c1412); background: var(--cream, #f2e4c4);',
       '  border: var(--px, 3px) solid var(--cream, #f2e4c4); border-radius: 0; }',
       '.snafu-field input:focus-visible { outline: 3px solid var(--gold, #e3aa4d);',
@@ -89,7 +89,7 @@
       '  outline-offset: 2px; }',
       '.snafu-password__eye { width: 24px; height: 24px; display: block;',
       '  image-rendering: pixelated; shape-rendering: crispEdges; }',
-      '.snafu-hint { font-family: var(--body, "Pixelify Sans", sans-serif);',
+      '.snafu-hint { font-family: "Pixelify Sans", sans-serif;',
       '  font-size: 12px; color: rgba(242,228,196,.6); margin: -7px 0 12px; }',
       '.snafu-hint a { color: var(--gold, #e3aa4d); }',
       '.snafu-hint--terms { margin: 12px 0 12px; line-height: 1.5; }',
@@ -119,14 +119,14 @@
       '  outline-offset: 2px; }',
 
       '.snafu-err { min-height: 0; margin: 2px 0 12px; padding: 0;',
-      '  font-family: var(--body, "Pixelify Sans", sans-serif); font-size: 14px;',
+      '  font-family: "Pixelify Sans", sans-serif; font-size: 14px;',
       '  color: #ffd7cf; }',
       '.snafu-err:not(:empty) { padding: 8px 10px;',
       '  border-left: var(--px, 3px) solid var(--red, #b8352b);',
       '  background: rgba(184,53,43,.18); }',
 
       '.snafu-swap { margin: 16px 0 0; text-align: center;',
-      '  font-family: var(--body, "Pixelify Sans", sans-serif); font-size: 14px;',
+      '  font-family: "Pixelify Sans", sans-serif; font-size: 14px;',
       '  color: rgba(242,228,196,.75); }',
       '.snafu-swap button { background: none; border: none; cursor: pointer;',
       '  font: inherit; color: var(--gold, #e3aa4d); text-decoration: underline;',
@@ -226,7 +226,7 @@
           'style="margin:0"><span>Pick an avatar</span></span>' +
           '<div class="snafu-avgrid"></div></div>' +
         '<p class="snafu-hint snafu-hint--terms">We store your account, what you ' +
-          'star, and what you post. We do not sell it. ' +
+          'star and vote on, and what you post. We do not sell it. ' +
           '<a href="/privacy/">Privacy</a>.</p>' +
         '<button class="snafu-submit" type="submit">CREATE ACCOUNT</button>';
     } else {

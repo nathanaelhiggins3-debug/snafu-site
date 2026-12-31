@@ -610,7 +610,7 @@ if (!product) {
           <div class="claim-check__mark" aria-hidden="true">01</div>
           <div>
             <div class="claim-check__title">Before you claim it</div>
-            <p class="claim-check__body">Curated and checked by hand. Review the condition and measurements below; fit is personal. Every item is cleaned and ready to wear. Pay securely by card through Stripe. Shipping is added at checkout. <b>All sales are final.</b> <a href="/shipping/">Shipping &amp; returns</a></p>
+            <p class="claim-check__body">Curated and checked by hand. ${measurementsHTML ? 'Review the condition and measurements below; fit is personal.' : 'Measurements for this piece are not up yet. <a href="mailto:nate@snafu.quest?subject=' + encodeURIComponent('Measurements: ' + product.name) + '">Ask for them</a> before you buy.'} Every item is cleaned and ready to wear. Pay securely by card through Stripe. Shipping is added at checkout. <b>All sales are final.</b> <a href="/shipping/">Shipping &amp; returns</a></p>
           </div>
         </aside>`}
 
