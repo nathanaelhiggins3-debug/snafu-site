@@ -99,7 +99,7 @@ a { color: inherit; }
 .cue::after { content: '  \25BE'; color: var(--moss); }
 @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:.2} }
 
-.market { position: relative; z-index: 2; background: var(--ink); padding: 0 0 80px; }
+.market { position: relative; z-index: 2; background: var(--ink); padding: 0 0 clamp(18px, 4vw, 56px); }
 .filters {
   position: sticky; top: 56px; z-index: 10;
   background: var(--ink); border-bottom: var(--px) solid var(--cream);
@@ -123,10 +123,21 @@ a { color: inherit; }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(220px, calc(50% - 6px)), 1fr)); /* two across on a phone */
-  gap: clamp(12px, 2vw, 24px);
-  padding: clamp(20px, 3vw, 40px) clamp(16px, 3vw, 32px);
+  grid-template-columns: repeat(auto-fill, minmax(clamp(98px, 26vw, 168px), 1fr)); /* three across on a phone, six on a PC */
+  gap: clamp(8px, 1.4vw, 18px);
+  max-width: 1240px; margin: 0 auto;
+  padding: clamp(18px, 3vw, 40px) clamp(12px, 3vw, 32px);
 }
+/* a shelf name runs across the grid, its pieces sit under it */
+.shelf {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 10px;
+  margin-top: clamp(10px, 2vw, 22px);
+  font-family: var(--display); font-weight: 400; font-size: 10px; line-height: 1.6;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--gold);
+}
+.shelf:first-child { margin-top: 0; }
+.shelf span { color: var(--wheat); }
+.shelf::after { content: ''; flex: 1; height: 2px; background: rgba(242,228,196,.22); }
 .card {
   text-decoration: none; color: var(--cream); background: var(--ink);
   border: var(--px) solid var(--cream);
@@ -135,9 +146,9 @@ a { color: inherit; }
   transition: transform 80ms steps(2, end);
 }
 .card:hover { transform: translate(calc(var(--px)*-1), calc(var(--px)*-1)); }
-.card .thumb.is-cut { background: radial-gradient(ellipse at 50% 60%, #1c2724 0%, #0c1412 72%); padding: 14px; aspect-ratio: 4 / 5; grid-template-rows: minmax(0, 1fr); }
+.card .thumb.is-cut { background: radial-gradient(ellipse at 50% 60%, #1c2724 0%, #0c1412 72%); padding: clamp(7px, 1vw, 12px); aspect-ratio: 4 / 5; grid-template-rows: minmax(0, 1fr); }
 .card .thumb.is-cut img { image-rendering: auto; object-fit: contain; width: 100%; height: 100%;
-  filter: drop-shadow(0 14px 14px rgba(0,0,0,.6)); }
+  filter: drop-shadow(0 8px 8px rgba(0,0,0,.6)); }
 .card .thumb {
   aspect-ratio: 1 / 1; background: var(--wheat);
   border-bottom: var(--px) solid var(--cream);
@@ -147,9 +158,17 @@ a { color: inherit; }
   text-align: center; padding: 12px; overflow: hidden;
 }
 .card .thumb img { width: 100%; height: 100%; object-fit: cover; }
-.card .info { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
-.card .name { font-family: var(--body); font-size: 15px; letter-spacing: .02em; color: var(--cream); }
-.card .price { font-family: var(--display); font-size: 11px; color: var(--gold); letter-spacing: .1em; }
+.card .info { padding: 9px 9px 11px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.card .brand { font-family: var(--body); font-size: 12px; line-height: 1.2; color: var(--gold); }
+.card .name { font-family: var(--body); font-size: 13px; line-height: 1.25; letter-spacing: .01em; color: var(--cream); overflow-wrap: anywhere; }
+.card .price { font-family: var(--display); font-size: 10px; color: var(--gold); letter-spacing: .06em; margin-top: auto; }
+@media (min-width: 700px) { .card .info { padding: 11px 12px 13px; } .card .brand { font-size: 13px; } .card .name { font-size: 15px; } }
+@media (max-width: 699px) {
+  .grid .card { border-width: 2px; box-shadow: 2px 2px 0 rgba(2,2,0,.7); }
+  .grid .card .thumb { border-bottom-width: 2px; }
+  .grid .snafu-star--corner { top: 0; left: 0; padding: 6px; min-width: 0; min-height: 0; }
+  .grid .snafu-star--corner .snafu-star__i { width: 18px; height: 18px; }
+}
 .card.sold .thumb { opacity: .45; }
 .card.sold .price { color: var(--rose); }
 .card.sold .price::before { content: 'SOLD  '; }
@@ -253,7 +272,7 @@ a { color: inherit; }
 .curation {
   position: relative; z-index: 2;
   background: var(--ink);
-  padding: clamp(48px, 6vw, 88px) clamp(20px, 4vw, 60px);
+  padding: clamp(30px, 5vw, 72px) clamp(20px, 4vw, 60px);
   border-bottom: var(--px) solid var(--cream);
 }
 .curation-inner { max-width: 720px; margin: 0 auto; text-align: center; }
@@ -276,6 +295,57 @@ a { color: inherit; }
   font-family: var(--display); font-size: clamp(9px, 1vw, 10px);
   letter-spacing: .18em; color: var(--wheat); opacity: .8;
   text-transform: uppercase;
+}
+
+.shop-status a { color: inherit; text-underline-offset: 4px; }
+
+/* ── AVAILABLE SOON: no price. A tap opens the closer look. ── */
+.soon {
+  position: relative; z-index: 2; background: var(--ink);
+  border-top: var(--px) solid var(--cream);
+  padding: clamp(32px, 5vw, 64px) 0 clamp(36px, 5vw, 72px);
+  scroll-margin-top: 50px;
+}
+.soon-head { max-width: 720px; margin: 0 auto; padding: 0 20px; text-align: center; }
+.soon-head h2 { font-weight: 400; margin-bottom: 14px; }
+.soon-head p { margin-bottom: 0; }
+.soon-head a { color: var(--gold); text-underline-offset: 4px; }
+
+html.look-open { overflow: hidden; }
+.look {
+  width: min(900px, 94vw); max-width: none; max-height: 92vh; max-height: 92dvh; margin: auto; padding: 0;
+  background: var(--ink); color: var(--cream); border: var(--px) solid var(--cream); overflow: hidden auto;
+}
+.look::backdrop { background: rgba(4,8,7,.88); }
+.look-in { display: grid; grid-template-columns: 1.2fr 1fr; }
+.look-pics {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  height: min(78vh, 640px); background: radial-gradient(ellipse at 50% 52%, #24322d 0%, #0c1412 74%);
+}
+.look-pics::-webkit-scrollbar { display: none; }
+.look-pics:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.look-pics img { flex: 0 0 100%; width: 100%; height: 100%; padding: 22px; object-fit: contain; scroll-snap-align: center; image-rendering: auto; }
+.look-info { display: flex; flex-direction: column; gap: 14px; padding: 72px 24px 24px; border-left: var(--px) solid var(--cream); }
+.look-views { display: flex; flex-wrap: wrap; gap: 8px; }
+.look button, .look-mail {
+  font-family: var(--display); font-size: 10px; line-height: 1.4; letter-spacing: .06em; color: var(--cream); text-decoration: none; text-align: center;
+  background: transparent; border: 2px solid var(--cream); border-radius: 0; min-height: 44px; padding: 0 13px; cursor: pointer;
+}
+.look button:hover, .look button[aria-pressed="true"] { background: var(--cream); color: var(--ink); }
+.look button:focus-visible, .look-mail:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.look .look-x { position: absolute; top: 10px; right: 10px; z-index: 2; background: var(--ink); }
+.look-brand { font-family: var(--body); font-size: 17px; color: var(--gold); margin-bottom: -6px; }
+.look-name { font-family: var(--display); font-weight: 400; font-size: 15px; line-height: 1.6; color: var(--wheat); overflow-wrap: anywhere; outline: none; }
+.look-facts { font-family: var(--body); font-size: 17px; line-height: 1.5; }
+.look-tag { font-family: var(--display); font-size: 10px; letter-spacing: .08em; color: var(--gold); }
+.look-mail { display: grid; place-items: center; background: var(--gold); border-color: var(--gold); color: var(--ink); padding: 8px 13px; }
+.look-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+@media (max-width: 699px) {
+  .look { width: 100vw; height: 100vh; height: 100dvh; max-height: none; margin: 0; border: 0; }
+  .look-in { grid-template-columns: 1fr; min-height: 100%; grid-template-rows: auto 1fr; }
+  .look-pics { height: 56vh; height: 56dvh; }
+  .look-pics img { padding: 58px 14px 10px; }
+  .look-info { padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); gap: 12px; border-left: 0; border-top: 2px solid var(--cream); }
 }
 
 .pack {
@@ -305,7 +375,10 @@ a { color: inherit; }
 .colophon a:hover { text-decoration: underline; }
 
 @media (max-width: 600px) {
-  .filters { padding: 10px 14px; }
+  .filters { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 8px; }
+  .filters .gender { align-self: flex-start; margin: 0; }
+  .filters .cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .filters .cats button { flex: none; }
   .filters .cats button, .filters .gender button { font-size: 9px; padding: 7px 9px; }
   .pack { right: 10px; bottom: 10px; padding: 10px 12px; font-size: 10px; }
 }
@@ -340,7 +413,7 @@ a { color: inherit; }
     <div class="curation-eyebrow">The collection</div>
     <p class="shop-status" id="shopStatus" hidden></p>
     <p class="curation-body">
-      Every piece here is curated and hand-picked, sourced from wherever the good stuff turns up. Each one is cleaned and ready to wear. One of each. When it's gone, it's gone.
+      Every piece here is curated and hand-picked, sourced from all over. Each item is cleaned and ready to wear. When it's gone, it's gone.
     </p>
   </div>
 </section>
@@ -375,6 +448,30 @@ a { color: inherit; }
   <div class="grid" id="grid"></div>
 </section>
 
+<section class="soon" id="soon" aria-labelledby="soonTitle" hidden>
+  <div class="soon-head">
+    <h2 class="curation-eyebrow" id="soonTitle">Available soon</h2>
+    <p class="curation-body">No prices yet. <a href="#first-look">Leave your email</a> and you will hear first.</p>
+  </div>
+  <div class="grid" id="soonGrid"></div>
+</section>
+
+<dialog class="look" id="look" aria-labelledby="lookName">
+  <div class="look-in">
+    <div class="look-pics" id="lookPics" tabindex="0" role="group" aria-label="Pictures, swipe for more"></div>
+    <div class="look-info">
+      <div class="look-views" id="lookViews"></div>
+      <p class="look-brand" id="lookBrand"></p>
+      <h2 class="look-name" id="lookName" tabindex="-1" autofocus></h2>
+      <p class="look-facts" id="lookFacts"></p>
+      <p class="look-tag">AVAILABLE SOON</p>
+      <a class="look-mail" id="lookMail" href="#first-look">TELL ME WHEN IT DROPS</a>
+      <div class="look-nav"><button type="button" id="lookPrev">PREV PIECE</button><button type="button" id="lookNext">NEXT PIECE</button></div>
+    </div>
+  </div>
+  <button type="button" class="look-x" id="lookX">CLOSE</button>
+</dialog>
+
 <a class="pack empty-pack" id="pack" data-cart-badge href="/cart/">
   <span>BAG</span>
   <span class="count" id="packCount" data-cart-count>0</span>
@@ -388,10 +485,12 @@ a { color: inherit; }
 </footer>
 
 <script src="../js/shop-data.js"></script>
+<script src="../js/shop-soon.js"></script>
 <script src="../js/cart.js"></script>
 <script>
 const state = { gender: 'all', cat: 'all' };
 const grid = document.getElementById('grid');
+const SHELF = { tops: 'Tops', knits: 'Knits', jackets: 'Jackets', bottoms: 'Bottoms', accessories: 'Accessories' };
 
 function render() {
   const list = (window.SNAFU_SHOP || []).filter(p =>
@@ -407,7 +506,7 @@ function render() {
       : '<div class="empty">The market is being restocked. A small run of pieces, done right, lands soon.</div>';
     return;
   }
-  grid.innerHTML = list.map(p => {
+  const card = p => {
     const isDeal = p.deal === true;
     const pricing = isDeal && p.originalPrice
       ? `<div class="price-row">
@@ -436,6 +535,11 @@ function render() {
         ${pricing}
       </div>
     </a>`;
+  };
+  // Nine or more pieces: one shelf per type, in this order. Fewer: one plain grid.
+  grid.innerHTML = list.length < 9 ? list.map(card).join('') : Object.keys(SHELF).map(c => {
+    const mine = list.filter(p => p.cat === c);
+    return mine.length ? `<h3 class="shelf">${SHELF[c]} <span>${mine.length}</span></h3>` + mine.map(card).join('') : '';
   }).join('');
 }
 
@@ -462,7 +566,10 @@ window.addEventListener('snafu:shop-updated', render);
   if (!el) return;
   const M = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
   const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(last || '');
-  el.textContent = live + (live === 1 ? ' PIECE' : ' PIECES') + ' LIVE' + (d ? ' · LAST ADDED ' + (+d[3]) + ' ' + M[+d[2]-1] : '') + ' · NEW PIECES AS THEY ARE FOUND';
+  el.textContent = live + (live === 1 ? ' PIECE' : ' PIECES') + ' LIVE' + (d ? ' · LAST ADDED ' + (+d[3]) + ' ' + M[+d[2]-1] : '') + ' · ';
+  const soon = (window.SNAFU_SOON || []).length;
+  if (soon) { const a = document.createElement('a'); a.href = '#soon'; a.textContent = soon + ' AVAILABLE SOON'; el.append(a); }
+  else el.append('NEW PIECES AS THEY ARE FOUND');
   el.hidden = false;
 })();
 </script>
